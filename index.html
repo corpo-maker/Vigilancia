@@ -40,7 +40,7 @@
   <datalist id="datalist-sitios-autorizados"></datalist>
   <datalist id="datalist-sitios-operativo"></datalist>
 
-  <!-- ================= PANTALLA DE ACCESO (LOGOTIPO 360 SEGURIDAD INTEGRAL) ================= -->
+  <!-- === [INICIO BLOQUE HTML-01: PANTALLA DE ACCESO Y BLOQUEO PENDIENTE] === -->
   <div id="loginView" class="fixed inset-0 z-50 bg-slate-100 dark:bg-slate-950 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-7 space-y-5 my-auto">
       
@@ -103,7 +103,7 @@
           <input type="email" id="email" onkeydown="if(event.key==='Enter') pedirCod()" placeholder="usuario@empresa.com" class="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
         </div>
         
-        <!-- CAMPOS EXCLUSIVOS DE REGISTRO INICIAL -->
+        <!-- CAMPOS EXCLUSIVOS DE REGISTRO INICIAL CON SUGERENCIAS INTELIGENTES -->
         <div id="campos-extra-registro" class="hidden space-y-3 pt-3 border-t border-slate-100 dark:border-slate-800">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Nombre Completo *</label>
@@ -117,12 +117,14 @@
                 <option value="Vigilante">👮 Vigilante</option>
               </select>
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Inmueble / Sede (Autocompletar) *</label>
-              <input type="text" id="reg-inmueble-input" list="datalist-sitios-globales" placeholder="Escribe nombre del edificio..." class="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg px-2.5 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none font-semibold">
+            <div class="relative">
+              <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Inmueble / Sede *</label>
+              <input type="text" id="reg-inmueble-input" autocomplete="off" oninput="filtrarSugerenciasRegistroInmueble(this.value)" onfocus="filtrarSugerenciasRegistroInmueble(this.value)" placeholder="Escribe nombre del edificio..." class="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg px-2.5 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none font-semibold">
               <input type="hidden" id="reg-inmueble" value="">
+              <div id="dropdown-sugerencias-registro" class="hidden absolute z-30 left-0 right-0 mt-1 bg-white dark:bg-slate-800 border border-indigo-200 dark:border-slate-600 rounded-xl shadow-xl max-h-40 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700"></div>
             </div>
           </div>
+          <p id="lbl-inmueble-reg-confirmado" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hidden"></p>
           <div id="caja-reg-departamento">
             <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1">Departamento / Casa / Interior * (Fijo)</label>
             <input type="text" id="reg-departamento" placeholder="Ej. Torre A - 401" class="w-full border border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-indigo-500 outline-none font-bold">
@@ -155,7 +157,7 @@
     </div>
   </div>
 
-  <!-- ================= PANTALLA DE BLOQUEO: ONBOARDING / PENDIENTE ================= -->
+  <!-- PANTALLA DE BLOQUEO: ONBOARDING / PENDIENTE -->
   <div id="pantalla-bloqueo-pendiente" class="fixed inset-0 z-40 bg-slate-100/90 dark:bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
     <div class="bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl shadow-2xl border border-amber-200 dark:border-amber-800/60 p-8 text-center space-y-5">
       <div class="w-16 h-16 bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
@@ -178,10 +180,11 @@
       </button>
     </div>
   </div>
+  <!-- === [FIN BLOQUE HTML-01] === -->
 
   <div id="mobile-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden"></div>
 
-  <!-- ================= BARRA LATERAL CON CATEGORÍAS Y SUBGRUPOS COLAPSABLES ================= -->
+  <!-- === [INICIO BLOQUE HTML-02: BARRA LATERAL Y CABECERA CON SELECTOR RÁPIDO DE SITIO] === -->
   <aside id="sidebar" class="w-72 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col fixed inset-y-0 left-0 z-30 transform -translate-x-full lg:relative lg:translate-x-0 sidebar-anim">
     <div class="h-14 flex items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800 shrink-0">
       <div class="flex items-center space-x-2.5">
@@ -215,12 +218,10 @@
     </div>
 
     <nav class="flex-1 overflow-y-auto py-3 px-2.5 space-y-2.5 select-none">
-      <!-- 1. DIRECCIÓN Y DASHBOARD -->
       <div id="seccion-dashboard-lateral">
         <ul id="menu-dashboard" class="space-y-0.5"></ul>
       </div>
 
-      <!-- 2. GRUPO COLAPSABLE: OBLIGATORIOS DIARIOS -->
       <div id="seccion-obligatorios-lateral" class="border border-slate-100 dark:border-slate-800/80 rounded-xl overflow-hidden bg-slate-50/40 dark:bg-slate-800/20">
         <button type="button" onclick="toggleGrupoMenu('obligatorios')" class="w-full px-3 py-2 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50/60 dark:hover:bg-emerald-950/30 transition">
           <span class="flex items-center gap-1.5"><i data-feather="check-circle" class="w-3.5 h-3.5"></i> Obligatorios Diarios</span>
@@ -229,7 +230,6 @@
         <ul id="menu-obligatorios" class="px-1.5 pb-1.5 space-y-0.5"></ul>
       </div>
 
-      <!-- 3. GRUPO COLAPSABLE: POR PETICIÓN Y SERVICIOS -->
       <div id="seccion-ocasionales-lateral" class="border border-slate-100 dark:border-slate-800/80 rounded-xl overflow-hidden bg-slate-50/40 dark:bg-slate-800/20">
         <button type="button" onclick="toggleGrupoMenu('ocasionales')" class="w-full px-3 py-2 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400 hover:bg-amber-50/60 dark:hover:bg-amber-950/30 transition">
           <span class="flex items-center gap-1.5" id="titulo-seccion-ocasionales"><i data-feather="layers" class="w-3.5 h-3.5"></i> Por Petición y Servicios</span>
@@ -256,14 +256,12 @@
         </div>
       </div>
 
-      <!-- 4. SIMULADOR ASIGNABLE POR PERFIL -->
       <div id="menu-simulacion-seccion" class="hidden">
         <a href="javascript:void(0)" onclick="abrirModuloSoporte(this)" class="nav-item flex items-center px-3.5 py-2.5 text-xs font-bold text-amber-700 dark:text-amber-400 bg-amber-50/70 dark:bg-amber-900/20 rounded-xl border border-amber-200/60 dark:border-amber-800/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition">
           <i data-feather="eye" class="w-4 h-4 mr-2.5 text-amber-600 dark:text-amber-500"></i> Simulador de Perfiles
         </a>
       </div>
 
-      <!-- 5. GRUPO COLAPSABLE: ADMINISTRACIÓN MAESTRA -->
       <div id="menu-admin-seccion" class="hidden border border-slate-100 dark:border-slate-800/80 rounded-xl overflow-hidden bg-slate-50/40 dark:bg-slate-800/20">
         <button type="button" onclick="toggleGrupoMenu('admin')" class="w-full px-3 py-2 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <span class="flex items-center gap-1.5"><i data-feather="shield" class="w-3.5 h-3.5 text-indigo-500"></i> Administración Maestra</span>
@@ -279,15 +277,15 @@
     </nav>
   </aside>
 
-  <!-- ================= CONTENEDOR PRINCIPAL ================= -->
+  <!-- CONTENEDOR PRINCIPAL -->
   <main class="flex-1 flex flex-col h-screen overflow-hidden w-full relative">
 
-    <!-- BANDA DISCRETA Y COLAPSABLE DE SIMULACIÓN -->
+    <!-- BANDA DE SIMULACIÓN -->
     <div id="banner-simulacion" class="bg-amber-100 dark:bg-amber-950/90 border-b border-amber-300 dark:border-amber-800 text-amber-950 dark:text-amber-200 px-3 py-1.5 text-xs shrink-0 hidden transition-all">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="inline-flex items-center gap-1 bg-amber-400/80 dark:bg-amber-700 text-slate-950 dark:text-white px-2 py-0.5 rounded-md font-bold text-[10px] uppercase shrink-0">
-            <i data-feather="eye" class="w-3 h-3"></i> Simulación
+            <i data-feather="eye" class="w-3 h-3"></i> Simulación (Aislada)
           </span>
           <span id="lbl-simulando-a" class="font-semibold truncate text-[11px]">--</span>
         </div>
@@ -309,7 +307,7 @@
         </div>
         <div class="flex items-center gap-1.5">
           <label class="text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Inmueble:</label>
-          <input type="text" id="sim-banner-sitio-input" list="datalist-sitios-globales" placeholder="Escribe edificio o Todos..." class="w-44 bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 rounded-md px-2 py-1 text-[11px] font-bold text-slate-800 dark:text-slate-100 outline-none">
+          <input type="text" id="sim-banner-sitio-input" list="datalist-sitios-globales" placeholder="Escribe edificio..." class="w-44 bg-white dark:bg-slate-800 border border-amber-300 dark:border-amber-700 rounded-md px-2 py-1 text-[11px] font-bold text-slate-800 dark:text-slate-100 outline-none">
         </div>
         <div id="caja-sim-banner-depto" class="flex items-center gap-1.5 hidden">
           <label class="text-[10px] font-bold uppercase text-amber-800 dark:text-amber-300">Depto:</label>
@@ -320,17 +318,28 @@
         </button>
       </div>
     </div>
+
+    <!-- BANDA DE COLA OFFLINE (CONTINGENCIA SIN INTERNET) -->
+    <div id="banner-offline-cola" class="bg-rose-600 text-white px-4 py-1.5 text-xs font-bold flex items-center justify-between gap-2 shrink-0 hidden">
+      <span id="lbl-offline-cola-texto" class="flex items-center gap-1.5"><i data-feather="wifi-off" class="w-3.5 h-3.5"></i> Modo Sin Conexión • 0 registros en espera</span>
+      <button type="button" onclick="sincronizarColaOffline()" class="bg-white text-rose-700 px-2.5 py-0.5 rounded text-[11px] font-extrabold hover:bg-rose-50 transition">Sincronizar Ahora</button>
+    </div>
     
-    <!-- CABECERA SUPERIOR LIMPIA -->
+    <!-- CABECERA SUPERIOR CON CAMBIO RÁPIDO DE INMUEBLE EN TODAS LAS PANTALLAS -->
     <header class="h-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-3 sm:px-5 gap-2 z-10 shrink-0">
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
         <button onclick="toggleSidebar()" class="lg:hidden px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 shrink-0">
           <i data-feather="menu" class="w-4 h-4"></i>
           <span>Menú</span>
         </button>
-        <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-extrabold tracking-tight text-slate-500 dark:text-slate-400">
-          <i data-feather="shield" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i> 360 Seguridad Integral
-        </span>
+
+        <!-- SELECTOR RÁPIDO PERMANENTE DE INMUEBLE ACTIVO (DESDE CUALQUIER PANTALLA) -->
+        <div id="caja-selector-rapido-header" class="flex items-center gap-1.5 bg-indigo-50/90 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/70 px-2.5 py-1 rounded-xl text-xs max-w-[230px] sm:max-w-xs md:max-w-sm flex-1">
+          <i data-feather="map-pin" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+          <select id="select-rapido-inmueble-header" onchange="cambiarSitioDesdeSelectorGlobal(this.value)" title="Cambiar inmueble activo" class="bg-transparent font-extrabold text-indigo-900 dark:text-indigo-200 text-xs outline-none w-full truncate cursor-pointer">
+            <option value="SIT-MASTER">Instalación Principal</option>
+          </select>
+        </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -339,7 +348,7 @@
           <span id="txt-en-vivo">En Vivo</span>
         </button>
 
-        <button onclick="abrirModalConfiguracion()" title="Configuración, Ubicación y Ficha de Usuario" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/80 dark:border-slate-700 transition shrink-0">
+        <button onclick="abrirModalConfiguracion()" title="Configuración y Ficha de Usuario" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/80 dark:border-slate-700 transition shrink-0">
           <i data-feather="settings" class="w-4 h-4"></i>
         </button>
 
@@ -349,9 +358,11 @@
         </button>
       </div>
     </header>
+  <!-- === [FIN BLOQUE HTML-02] === -->
+
     <div class="flex-1 overflow-y-auto p-4 lg:p-6 pb-28 space-y-4 bg-slate-50 dark:bg-slate-950">
 
-      <!-- 1. TÍTULO DEL MÓDULO ACTIVO -->
+      <!-- === [INICIO BLOQUE HTML-03: BANNER DE MÓDULO, PESTAÑAS Y FILTROS DE FECHA] === -->
       <div class="bg-white dark:bg-slate-900 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -362,13 +373,12 @@
             <h1 id="titulo-modulo" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">Registro Rápido</h1>
           </div>
         </div>
-        <button type="button" onclick="abrirModalConfiguracion()" class="inline-flex items-center gap-1.5 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-800/60 px-3 py-1.5 rounded-xl text-[11px] font-bold transition max-w-full">
-          <i data-feather="map-pin" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+        <div class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-xl text-[11px] font-bold max-w-full">
+          <i data-feather="home" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
           <span id="lbl-sitio-actual-banner" class="truncate">Instalación Principal</span>
-        </button>
+        </div>
       </div>
 
-      <!-- 2. PESTAÑAS DEL MÓDULO -->
       <div id="barra-tabs-modulo" class="bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm grid grid-cols-2 gap-1.5 max-w-xl hidden">
         <button type="button" id="tab-btn-mod-registrar" onclick="cambiarSubTabModulo('registrar')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm flex items-center justify-center gap-2 transition">
           <i data-feather="plus-circle" class="w-4 h-4"></i>
@@ -380,7 +390,6 @@
         </button>
       </div>
       
-      <!-- 3. BARRA DE FILTROS DE TIEMPO -->
       <div id="barra-filtros" class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 hidden">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold gap-1">
@@ -412,7 +421,7 @@
             <span class="font-semibold text-slate-600 dark:text-slate-300">Hasta:</span>
             <input type="date" id="input-rango-fin" onchange="cargarDatosGlobal()" class="border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white font-medium outline-none">
           </div>
-          <div id="caja-todos-texto" class="hidden text-slate-400 dark:text-slate-500 italic">Visualizando histórico global.</div>
+          <div id="caja-todos-texto" class="hidden text-slate-400 dark:text-slate-500 italic">Visualizando histórico del inmueble seleccionado.</div>
         </div>
       </div>
       
@@ -420,7 +429,9 @@
         <i data-feather="loader" class="animate-spin w-8 h-8 mx-auto mb-2 text-indigo-600 dark:text-indigo-400"></i>
         <p class="text-sm font-medium">Consultando bitácora...</p>
       </div>
+      <!-- === [FIN BLOQUE HTML-03] === -->
 
+      <!-- === [INICIO BLOQUE HTML-04: VISTAS PRINCIPALES (REGISTRO RÁPIDO, DASHBOARD, BITÁCORAS, ADMIN)] === -->
       <!-- VISTA: DASHBOARD DE REGISTRO RÁPIDO -->
       <div id="vista-menu-registro" class="space-y-5 hidden">
         <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -444,14 +455,13 @@
       
       <!-- VISTA: DASHBOARD EJECUTIVO POR INMUEBLE -->
       <div id="vista-dashboard" class="space-y-6 hidden">
-        
         <div class="bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <i data-feather="home" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">Inmueble / Sucursal Auditada</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 block">Inmueble / Sucursal Auditada (Solo Datos Reales)</span>
               <span class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white truncate block" id="lbl-dashboard-sitio-activo">Instalación Principal</span>
             </div>
           </div>
@@ -459,10 +469,10 @@
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative flex-1 sm:w-64">
               <i data-feather="search" class="absolute left-2.5 top-2.5 w-3.5 h-3.5 text-slate-400"></i>
-              <input type="text" id="input-buscar-sitio-dash" list="datalist-sitios-autorizados" oninput="seleccionarSitioDashboardPorTexto(this.value)" onchange="seleccionarSitioDashboardPorTexto(this.value)" placeholder="Escribe edificio para auditar..." class="w-full pl-8 pr-2.5 py-2 bg-indigo-50/70 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 rounded-xl text-xs font-bold text-indigo-900 dark:text-indigo-200 outline-none focus:ring-2 focus:ring-indigo-500">
+              <input type="text" id="input-buscar-sitio-dash" list="datalist-sitios-autorizados" oninput="seleccionarSitioDashboardPorTexto(this.value)" onchange="seleccionarSitioDashboardPorTexto(this.value)" placeholder="Cambiar edificio..." class="w-full pl-8 pr-2.5 py-2 bg-indigo-50/70 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 rounded-xl text-xs font-bold text-indigo-900 dark:text-indigo-200 outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
 
-            <button type="button" id="btn-sync-resumen-dash" onclick="reconstruirResumenDesdeDashboard()" title="Recalcular conteos desde todas las bitácoras y asignar registros previos al edificio de cada usuario" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition shrink-0">
+            <button type="button" id="btn-sync-resumen-dash" onclick="reconstruirResumenDesdeDashboard()" title="Recalcular conteos reales desde todas las bitácoras" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition shrink-0">
               <i data-feather="refresh-cw" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
               <span>Sincronizar</span>
             </button>
@@ -486,7 +496,7 @@
               <div>
                 <p class="text-[11px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">Reloj Checador</p>
                 <h3 id="dash-chk" class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">0</h3>
-                <span class="text-[11px] text-slate-400 dark:text-slate-500">Pases de lista / asistencia</span>
+                <span class="text-[11px] text-slate-400 dark:text-slate-500">Jornadas registradas</span>
               </div>
             </div>
 
@@ -617,7 +627,7 @@
           </div>
         </div>
 
-        <!-- FRANJA 4: VISUALIZACIÓN GRÁFICA SEPARADA EN 2 PANELES AMPLIOS -->
+        <!-- FRANJA 4: GRÁFICAS -->
         <div id="grid-dash-graficas" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div id="panel-graf-obligatorios" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
             <div>
@@ -641,9 +651,8 @@
         </div>
       </div>
       
-      <!-- VISTA: MÓDULOS OPERATIVOS (CON FILTRO Y VISUALIZACIÓN DE CORREO) -->
+      <!-- VISTA: MÓDULOS OPERATIVOS -->
       <div id="vista-modulo" class="space-y-5 hidden">
-        
         <div id="panel-mod-registrar" class="space-y-4">
           <div id="card-invitacion-registro-modulo" class="max-w-2xl"></div>
         </div>
@@ -663,7 +672,7 @@
             <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col xl:flex-row justify-between items-start xl:items-center gap-3">
               <div>
                 <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100">Bitácora de Historial y Aclaraciones</h3>
-                <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Filtra por correo electrónico, estatus, folio o evidencias ▲▼</p>
+                <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Registros filtrados exclusivamente por el inmueble seleccionado ▲▼</p>
               </div>
               <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
                 <select id="select-filtro-archivo-paq" onchange="aplicarFiltrosYRenderizar()" class="bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold rounded-lg px-2.5 py-1.5 outline-none hidden">
@@ -674,7 +683,6 @@
                   <option value="TODOS">🌎 Ver Todos</option>
                 </select>
 
-                <!-- FILTRO POR CORREO CON AUTOCOMPLETADO -->
                 <div class="relative w-full sm:w-52">
                   <i data-feather="mail" class="absolute left-2.5 top-2 w-3.5 h-3.5 text-indigo-500"></i>
                   <input id="input-filtro-correo-modulo" list="datalist-correos-modulo" oninput="aplicarFiltrosYRenderizar()" onchange="aplicarFiltrosYRenderizar()" type="text" placeholder="Filtrar por correo..." class="w-full pl-8 pr-2.5 py-1.5 border border-indigo-200 dark:border-indigo-800/70 rounded-lg text-xs bg-indigo-50/50 dark:bg-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
@@ -866,7 +874,7 @@
         </div>
       </div>
 
-      <!-- VISTA: AUDITORÍA (CON SITIO ASIGNADO Y EVIDENCIA EN LÍNEA) -->
+      <!-- VISTA: AUDITORÍA -->
       <div id="vista-auditoria" class="space-y-5 hidden">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <div>
@@ -975,14 +983,14 @@
         <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-2xl space-y-5">
           <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
             <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2"><i data-feather="eye" class="text-amber-600 dark:text-amber-500 w-5 h-5"></i> Simulador de Perfiles y Capacitación</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Visualiza el sistema desde la perspectiva de otro rol operativo o impersona exactamente a un usuario real para auditar su vista.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Los registros hechos en simulación quedan aislados de los indicadores ejecutivos reales del Dashboard.</p>
           </div>
           
           <div class="space-y-4 text-xs">
             <div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3">
               <div>
-                <h4 class="font-bold text-slate-800 dark:text-slate-200">1. Simular por Perfil, Sede y Departamento</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Escribe para autocompletar el inmueble registrado.</p>
+                <h4 class="font-bold text-slate-800 dark:text-slate-200">1. Simular por Perfil y Sede Concreta</h4>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Selecciona el inmueble específico en el que operarás durante la simulación.</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -992,8 +1000,8 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Inmueble / Sede (Autocompletar):</label>
-                  <input type="text" id="input-sitio-simulacion" list="datalist-sitios-autorizados" placeholder="Todos o escribe nombre del sitio..." class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold outline-none">
+                  <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase mb-1">Inmueble / Sede Asignada:</label>
+                  <input type="text" id="input-sitio-simulacion" list="datalist-sitios-autorizados" placeholder="Escribe nombre del edificio..." class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold outline-none">
                 </div>
               </div>
               <div id="caja-depto-simulacion" class="hidden">
@@ -1010,7 +1018,7 @@
             <div id="caja-simular-usuario-concreto" class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3 hidden">
               <div>
                 <h4 class="font-bold text-slate-800 dark:text-slate-200">2. Impersonar un Usuario en Concreto (100% Fiel a su Cuenta)</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Replica exactamente los inmuebles, permisos, departamento y bitácora del usuario seleccionado.</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Registra bajo su nombre, correo, departamento e inmueble asignado, marcando trazabilidad de simulación.</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2 items-start sm:items-center">
                 <div class="relative w-full sm:flex-1">
@@ -1026,10 +1034,12 @@
           </div>
         </div>
       </div>
+      <!-- === [FIN BLOQUE HTML-04] === -->
     </div>
   </main>
 
-  <!-- ================= LIGHTBOX DE CONFIGURACIÓN Y FICHA DE USUARIO (ENGRANE ⚙️) ================= -->
+  <!-- === [INICIO BLOQUE HTML-05: MODALES OPERATIVOS, GPS, CAPTURA, PAQUETERÍA, RBAC Y VISOR] === -->
+  <!-- LIGHTBOX DE CONFIGURACIÓN Y FICHA DE USUARIO -->
   <div id="modal-configuracion" class="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden">
     <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border border-slate-200 dark:border-slate-800">
       <div class="px-5 py-4 bg-slate-900 dark:bg-slate-800 text-white flex justify-between items-center shrink-0">
@@ -1071,13 +1081,12 @@
           </div>
         </div>
 
-        <!-- SELECCIÓN DE UBICACIÓN / INMUEBLE OPERATIVO (SOLO SI TIENE 0 O >1 SITIOS) -->
         <div id="caja-selector-sitio" class="bg-white dark:bg-slate-800/40 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 space-y-2 hidden">
           <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
-            <i data-feather="map-pin" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i> Ubicación / Inmueble Operativo (Autocompletar)
+            <i data-feather="map-pin" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i> Ubicación / Inmueble Operativo
           </label>
           <input type="text" id="selector-sitio-input" list="datalist-sitios-operativo" onchange="cambiarSitioOperativoPorTexto(this.value)" placeholder="Escribe el nombre del inmueble..." class="w-full bg-indigo-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-indigo-800 dark:text-indigo-300 text-xs font-bold rounded-xl px-3 py-2.5 outline-none">
-          <input type="hidden" id="selector-sitio-operativo" value="TODOS">
+          <input type="hidden" id="selector-sitio-operativo" value="SIT-MASTER">
         </div>
 
         <div class="grid grid-cols-1 gap-2">
@@ -1109,7 +1118,7 @@
     </div>
   </div>
 
-<!-- ================= ASISTENTE FUNCIONAL DE PERMISOS GPS ================= -->
+  <!-- ASISTENTE FUNCIONAL DE PERMISOS GPS -->
   <div id="modal-permisos-gps" class="fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden">
     <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border border-slate-200 dark:border-slate-800">
       <div class="px-5 py-4 bg-slate-900 text-white flex justify-between items-center shrink-0">
@@ -1126,7 +1135,6 @@
       </div>
 
       <div class="p-5 overflow-y-auto space-y-4 text-xs">
-        <!-- ESTADO ACTUAL -->
         <div id="box-semaforo-gps" class="rounded-2xl p-4 border border-amber-300 bg-amber-50/80 dark:bg-amber-950/30 dark:border-amber-700 space-y-3">
           <span id="badge-estado-permiso-gps" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-black uppercase bg-amber-200 text-amber-900">
             📍 Permiso Pendiente
@@ -1135,14 +1143,12 @@
             Autoriza el acceso a tu ubicación para continuar.
           </p>
 
-          <!-- SOLO VISIBLE SI EL NAVEGADOR AÚN PERMITE MOSTRAR LA VENTANA NATIVA -->
           <button type="button" id="btn-solicitar-permiso-nativo" onclick="solicitarPermisoGPSNativo()" class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2">
             <i data-feather="navigation" class="w-4 h-4"></i>
             <span>Permitir Ubicación Ahora</span>
           </button>
         </div>
 
-        <!-- INSTRUCCIONES ESPECÍFICAS SEGÚN EL DISPOSITIVO DETECTADO (SOLO CUANDO ESTÁ BLOQUEADO) -->
         <div id="guia-desbloqueo-manual-gps" class="space-y-3 hidden">
           <div id="gps-pasos-android" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2 hidden">
             <p class="font-extrabold text-indigo-700 dark:text-indigo-300 text-xs">📱 Cómo activarlo en tu Android (3 pasos):</p>
@@ -1183,7 +1189,7 @@
     </div>
   </div>
 
-  <!-- ================= MODAL CAPTURA / NUEVO REGISTRO ================= -->
+  <!-- MODAL CAPTURA / NUEVO REGISTRO -->
   <div id="modal-captura" class="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden">
     <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border border-slate-200 dark:border-slate-800">
       <div class="px-6 py-4 bg-indigo-600 dark:bg-indigo-700 text-white flex justify-between items-center shrink-0">
@@ -1198,7 +1204,6 @@
           <button type="button" onclick="solicitarPermisoGPSNativo()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0 transition">📍 Solicitar GPS</button>
         </div>
 
-        <!-- SELECTOR OBLIGATORIO CON AUTOCOMPLETADO (SOLO SI TIENE 0 O >1 SITIOS ASIGNADOS) -->
         <div id="caja-form-sitio-captura" class="bg-indigo-50/70 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800/60 rounded-xl p-3 space-y-1.5 hidden">
           <div class="flex items-center justify-between gap-2">
             <label class="block text-[11px] font-bold text-indigo-800 dark:text-indigo-300 uppercase flex items-center gap-1.5">
@@ -1424,7 +1429,7 @@
     </div>
   </div>
   
-  <!-- MODAL USUARIO (CON AUTOCOMPLETADO DE INMUEBLES ASIGNADOS) -->
+  <!-- MODAL USUARIO -->
   <div id="modal-usuario" class="fixed inset-0 z-50 bg-slate-900/50 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
     <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 flex flex-col max-h-[92vh]">
       <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center shrink-0"><h3 class="font-bold text-slate-800 dark:text-slate-100 text-sm" id="modal-usr-titulo">Permisos de Usuario</h3><button onclick="cerrarModalUsuario()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"><i data-feather="x" class="w-4 h-4"></i></button></div>
@@ -1495,7 +1500,7 @@
     </div>
   </div>
   
-  <!-- VISOR EMERGENTE EN LÍNEA -->
+  <!-- VISOR EMERGENTE EN LÍNEA (VIDEO DIRECTO O IMAGEN) -->
   <div id="lightbox" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden">
     <div class="bg-slate-900 rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden border border-slate-800">
       <div class="flex justify-between items-center px-4 sm:px-5 py-3 border-b border-slate-800 text-white gap-2">
@@ -1519,8 +1524,9 @@
 
   <!-- MODAL TUTORIAL -->
   <div id="modal-tutorial" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden"><div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden border border-slate-200 dark:border-slate-800"><div class="px-6 py-4 bg-indigo-600 dark:bg-indigo-700 text-white flex justify-between items-center"><div class="flex items-center space-x-2.5"><div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center"><i data-feather="help-circle" class="w-5 h-5 text-white"></i></div><div><h3 class="font-bold text-base" id="tut-titulo">Guía de Operación</h3><p class="text-xs text-indigo-100 dark:text-indigo-200" id="tut-subtitulo">Instructivo y mejores prácticas</p></div></div><button onclick="cerrarTutorial()" class="text-white/80 hover:text-white p-1 rounded-lg"><i data-feather="x" class="w-5 h-5"></i></button></div><div class="p-6 overflow-y-auto space-y-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300" id="tut-contenido"></div><div class="px-6 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex justify-end"><button onclick="cerrarTutorial()" class="bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold px-4 py-2 rounded-lg text-xs transition">Entendido</button></div></div></div>
+  <!-- === [FIN BLOQUE HTML-05] === -->
 
-  <!-- JAVASCRIPT: Lógica Central Completa -->
+  <!-- === [INICIO BLOQUE JS-01: ESTADO GLOBAL, DICCIONARIOS, SUGERENCIAS INTELIGENTES Y GPS] === -->
   <script>
     feather.replace();
     if(window.ChartDataLabels) Chart.register(ChartDataLabels);
@@ -1597,9 +1603,9 @@
         tituloCorto: 'Reloj Checador',
         tipo: 'obligatorio',
         gradiente: 'from-indigo-600 to-blue-600',
-        badge: 'Obligatorio • Video Selfie',
-        descVisual: 'Registra tu entrada de turno, salida/regreso de comida o fin de jornada con video selfie y sello GPS.',
-        requisitos: 'Video selfie en vivo + Ubicación GPS activa',
+        badge: 'Obligatorio • Video Máx 1 Min',
+        descVisual: 'Registra Entrada, Comida y Salida en tu jornada diaria con video selfie sellado (máximo 1 minuto).',
+        requisitos: 'Video selfie en vivo (máx 60s) + Ubicación GPS activa',
         ilustracion: `<svg viewBox="0 0 120 72" class="w-full h-20 sm:h-24"><rect width="120" height="72" rx="10" fill="rgba(255,255,255,0.12)"/><circle cx="42" cy="36" r="20" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2.5"/><path d="M42 25v12l8 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="72" y="22" width="34" height="28" rx="6" fill="rgba(16,185,129,0.35)" stroke="#a7f3d0" stroke-width="1.5"/><circle cx="89" cy="33" r="5" fill="#fff"/><path d="M80 45c2-4 16-4 18 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
       },
       'REG_Control_Accesos': {
@@ -1608,8 +1614,8 @@
         tituloCorto: 'Control de Accesos',
         tipo: 'obligatorio',
         gradiente: 'from-sky-600 to-cyan-600',
-        badge: 'Obligatorio • INE en Vivo',
-        descVisual: 'Registra visitantes o contratistas capturando en vivo su INE o identificación oficial con sello GPS.',
+        badge: 'Obligatorio • INE + Salida Rápida',
+        descVisual: 'Registra visitantes con foto INE en vivo y marca su salida en un toque sobre su misma fila.',
         requisitos: 'Foto INE/ID en vivo + Ubicación GPS + Área',
         ilustracion: `<svg viewBox="0 0 120 72" class="w-full h-20 sm:h-24"><rect width="120" height="72" rx="10" fill="rgba(255,255,255,0.12)"/><rect x="18" y="16" width="52" height="40" rx="6" fill="rgba(255,255,255,0.22)" stroke="#fff" stroke-width="2"/><circle cx="34" cy="31" r="5" fill="#fff"/><path d="M26 46c2-5 14-5 16 0" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="46" y1="28" x2="62" y2="28" stroke="#fde047" stroke-width="2.5"/><line x1="46" y1="36" x2="60" y2="36" stroke="#fff" stroke-width="2"/><circle cx="88" cy="36" r="14" fill="rgba(16,185,129,0.35)" stroke="#6ee7b7" stroke-width="2"/><circle cx="88" cy="36" r="5" fill="#fff"/></svg>`
       },
@@ -1619,9 +1625,9 @@
         tituloCorto: 'Rondines',
         tipo: 'obligatorio',
         gradiente: 'from-violet-600 to-purple-700',
-        badge: 'Obligatorio • Video GPS',
-        descVisual: 'Documenta tus recorridos de vigilancia por puntos de control y reporta novedades o hallazgos en tiempo real.',
-        requisitos: 'Punto patrullado + Video con marca de agua GPS',
+        badge: 'Obligatorio • Video hasta 3 Min',
+        descVisual: 'Documenta tus recorridos de vigilancia (hasta 3 minutos) por puntos de control y reporta hallazgos.',
+        requisitos: 'Punto patrullado + Video GPS (hasta 3 min)',
         ilustracion: `<svg viewBox="0 0 120 72" class="w-full h-20 sm:h-24"><rect width="120" height="72" rx="10" fill="rgba(255,255,255,0.12)"/><path d="M24 52 C40 20, 75 55, 96 22" fill="none" stroke="#fde047" stroke-width="2.5" stroke-dasharray="4 4"/><circle cx="24" cy="52" r="6" fill="#34d399" stroke="#fff" stroke-width="2"/><circle cx="60" cy="37" r="6" fill="#60a5fa" stroke="#fff" stroke-width="2"/><path d="M96 12c-5 0-9 4-9 9 0 7 9 15 9 15s9-8 9-15c0-5-4-9-9-9z" fill="#f43f5e" stroke="#fff" stroke-width="1.5"/><circle cx="96" cy="21" r="3" fill="#fff"/></svg>`
       },
       'REG_Cierre_Seguro': {
@@ -1643,7 +1649,7 @@
         tipo: 'ocasional',
         gradiente: 'from-emerald-600 to-teal-700',
         badge: 'Residente • Aviso y QR/PIN',
-        descVisual: 'Avisa a caseta sobre un paquete que vas a recibir o genera tu QR/PIN biométrico para recogerlo.',
+        descVisual: 'Avisa a caseta sobre un paquete que vas a recibir o genera tu QR/PIN de entrega (biométrico o OTP).',
         requisitos: 'Mensajería + Guía + Departamento fijo',
         ilustracion: `<svg viewBox="0 0 120 72" class="w-full h-20 sm:h-24"><rect width="120" height="72" rx="10" fill="rgba(255,255,255,0.12)"/><polygon points="48,14 78,26 48,38 18,26" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="1.8"/><polygon points="18,26 48,38 48,60 18,48" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.8"/><polygon points="78,26 48,38 48,60 78,48" fill="rgba(255,255,255,0.12)" stroke="#fff" stroke-width="1.8"/><rect x="82" y="24" width="24" height="24" rx="4" fill="#fff" opacity="0.9"/><rect x="86" y="28" width="6" height="6" fill="#065f46"/><rect x="96" y="28" width="6" height="6" fill="#065f46"/><rect x="86" y="38" width="6" height="6" fill="#065f46"/></svg>`
       },
@@ -1668,7 +1674,7 @@
         gradiente: 'from-slate-700 to-indigo-800',
         badge: 'Supervisión • Rezagados',
         descVisual: 'Audita paquetes sin llegar (fecha vencida) y paquetes rezagados (+3 días en caseta sin recoger).',
-        requisitos: 'Monitoreo por inmueble asignado',
+        requisitos: 'Monitoreo del inmueble activo',
         ilustracion: `<svg viewBox="0 0 120 72" class="w-full h-20 sm:h-24"><rect width="120" height="72" rx="10" fill="rgba(255,255,255,0.12)"/><polygon points="50,16 78,27 50,38 22,27" fill="rgba(255,255,255,0.3)" stroke="#fff" stroke-width="1.8"/><polygon points="22,27 50,38 50,58 22,47" fill="rgba(255,255,255,0.18)" stroke="#fff" stroke-width="1.8"/><circle cx="86" cy="44" r="14" fill="#f59e0b" stroke="#fff" stroke-width="2"/><path d="M86 37v8l5 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`
       },
       'REG_Pagos_Envio': {
@@ -1701,8 +1707,8 @@
         tituloCorto: 'Rutas de Salida',
         tipo: 'ocasional',
         gradiente: 'from-teal-600 to-emerald-700',
-        badge: 'Control Vehicular',
-        descVisual: 'Controla la salida de unidades de reparto o flotilla registrando kilometraje inicial, conductor y destino.',
+        badge: 'Control Vehicular + Retorno',
+        descVisual: 'Controla salidas vehiculares y registra el retorno con kilometraje final sobre la misma fila.',
         requisitos: 'Unidad + Kilometraje + Conductor + Destino',
         ilustracion: `<svg viewBox="0 0 120 72" class="w-full h-20 sm:h-24"><rect width="120" height="72" rx="10" fill="rgba(255,255,255,0.12)"/><rect x="22" y="24" width="48" height="24" rx="4" fill="rgba(255,255,255,0.25)" stroke="#fff" stroke-width="2"/><path d="M70 30h16l10 10v8H70z" fill="rgba(255,255,255,0.35)" stroke="#fff" stroke-width="2"/><circle cx="36" cy="50" r="6" fill="#0f172a" stroke="#fff" stroke-width="2"/><circle cx="82" cy="50" r="6" fill="#0f172a" stroke="#fff" stroke-width="2"/></svg>`
       },
@@ -1731,18 +1737,18 @@
     };
     
     const TUTORIALES_DATA = {
-      'MenuRegistro': { titulo: 'Registro Rápido', sub: 'Captura ágil desde celular o computadora', contenido: '<p>Selecciona la tarjeta de la actividad que vas a realizar. Recuerda mantener activa la ubicación GPS en tu dispositivo para validar la geocerca.</p>' },
-      'Dashboard': { titulo: 'Dashboard General por Inmueble', sub: 'Visión ejecutiva individual con resumen rápido', contenido: '<p>Escribe el nombre del inmueble que deseas auditar, consulta sus indicadores aplicables y descarga o envía su informe en PDF.</p>' },
-      'REG_Reloj_Checador': { titulo: 'Reloj Checador', sub: 'Asistencia con video selfie sellado', contenido: '<p>Registra Entrada, Salida de Comida, Entrada de Comida y Salida con video selfie sellado en vivo.</p>' },
-      'REG_Control_Accesos': { titulo: 'Control de Accesos', sub: 'Registro con INE / ID en vivo', contenido: '<p>Captura en vivo la INE o identificación oficial del visitante con sello de geocerca y hora exacta.</p>' },
-      'REG_Rondines': { titulo: 'Rondines', sub: 'Patrullaje preventivo con marca de agua', contenido: '<p>Graba el recorrido de vigilancia con marca de agua en vivo.</p>' },
+      'MenuRegistro': { titulo: 'Registro Rápido', sub: 'Captura ágil desde celular o computadora', contenido: '<p>Selecciona la tarjeta de la actividad que vas a realizar. Usa el selector superior para cambiar de inmueble activo en cualquier momento.</p>' },
+      'Dashboard': { titulo: 'Dashboard General por Inmueble', sub: 'Visión ejecutiva individual con datos reales', contenido: '<p>Muestra únicamente registros reales del inmueble seleccionado (excluyendo prácticas del simulador).</p>' },
+      'REG_Reloj_Checador': { titulo: 'Reloj Checador', sub: 'Jornada consolidada (1 fila por día)', contenido: '<p>Consolida Entrada, Salida de Comida, Regreso de Comida y Salida en una sola fila diaria con grabaciones de hasta 1 minuto.</p>' },
+      'REG_Control_Accesos': { titulo: 'Control de Accesos', sub: 'Foto INE + Salida rápida', contenido: '<p>Consulta la identificación oficial en la misma fila y pulsa Marcar Salida cuando el visitante se retire.</p>' },
+      'REG_Rondines': { titulo: 'Rondines', sub: 'Patrullaje preventivo hasta 3 minutos', contenido: '<p>Graba el recorrido de vigilancia con marca de agua en vivo (hasta 3 minutos).</p>' },
       'REG_Cierre_Seguro': { titulo: 'Cierre Seguro', sub: 'Aseguramiento de accesos', contenido: '<p>Inspección obligatoria al final de la jornada.</p>' },
-      'REG_Paqueteria_Solicitud': { titulo: 'Paquetería: Solicitud / Recoger', sub: 'Gestión para Residentes', contenido: '<p>Registra avisos de paquetes esperados y genera tu código QR o PIN biométrico en caseta para recoger.</p>' },
+      'REG_Paqueteria_Solicitud': { titulo: 'Paquetería: Solicitud / Recoger', sub: 'Gestión para Residentes', contenido: '<p>Registra avisos de paquetes esperados y genera tu código QR o PIN (con huella o respaldo OTP) en caseta.</p>' },
       'REG_Paqueteria_Recepcion': { titulo: 'Paquetería: Recepción Caseta', sub: 'Operación de Vigilancia', contenido: '<p>Recibe paquetes anunciados o sin aviso previo tomando fotografía sellada en vivo y valida el PIN del residente al entregar.</p>' },
       'REG_Paqueteria': { titulo: 'Paquetería: Supervisión SLA', sub: 'Auditoría de demoras y rezagos', contenido: '<p>Filtra paquetes sin llegar (demorados) y paquetes rezagados (+3 días en caseta).</p>' },
       'REG_Pagos_Envio': { titulo: 'Pagos: Envío de Comprobante', sub: 'Reporte de cuotas condominales', contenido: '<p>Sube tu váucher de transferencia o depósito y consulta tu historial de pagos aprobados.</p>' },
       'REG_Pagos_Validacion': { titulo: 'Pagos: Validación y Dictamen', sub: 'Conciliación financiera', contenido: '<p>Revisa los comprobantes cargados y dicta su aprobación o rechazo.</p>' },
-      'REG_Unidades_Rutas': { titulo: 'Rutas de Salida', sub: 'Bitácora vehicular', contenido: '<p>Control de vehículos que salen de las instalaciones.</p>' },
+      'REG_Unidades_Rutas': { titulo: 'Rutas de Salida', sub: 'Bitácora vehicular con retorno', contenido: '<p>Registra la salida y pulsa Registrar Retorno en la misma fila cuando la unidad regrese.</p>' },
       'REG_Salida_Bienes': { titulo: 'Salida de Bienes', sub: 'Control de activos', contenido: '<p>Registra herramientas y materiales que salen.</p>' },
       'REG_Incidencias': { titulo: 'Incidencias', sub: 'Catálogo para reporte a autoridades', contenido: '<p>Clasifica incidentes según el catálogo oficial y registra la instancia o autoridad notificada.</p>' },
       'Usuarios': { titulo: 'Usuarios', sub: 'Control de accesos', contenido: '<p>Administración de personal autorizado y protección del Admin Superior.</p>' },
@@ -1759,27 +1765,115 @@
     }
 
     // =======================================================
-    // AUTOCOMPLETADO Y RESOLUCIÓN ESTRICTA DE SITIOS REGISTRADOS
+    // SUGERENCIAS INTELIGENTES EN REGISTRO INICIAL + SELECTOR ÚNICO DE SITIO
     // =======================================================
+    function filtrarSugerenciasRegistroInmueble(texto) {
+      const dd = document.getElementById("dropdown-sugerencias-registro");
+      const hid = document.getElementById("reg-inmueble");
+      const lblConf = document.getElementById("lbl-inmueble-reg-confirmado");
+      if (!dd || !hid) return;
+
+      const q = normalizarTextoJS(texto);
+      const lista = sitiosGlobales || [];
+      if (lista.length === 0) {
+        dd.classList.add("hidden");
+        return;
+      }
+
+      // Ordenar por coincidencia exacta / inicio de palabra / contenido
+      const coincidencias = lista.map(s => {
+        const nom = normalizarTextoJS(s.nombre);
+        const id = normalizarTextoJS(s.id);
+        let score = 0;
+        if (!q) score = 1;
+        else if (nom === q || id === q) score = 100;
+        else if (nom.startsWith(q) || id.startsWith(q)) score = 80;
+        else if (nom.includes(q) || id.includes(q)) score = 50;
+        else {
+          const palabras = q.split(' ').filter(Boolean);
+          const hits = palabras.filter(p => nom.includes(p) || id.includes(p)).length;
+          if (hits > 0) score = 20 * hits;
+        }
+        return { sitio: s, score: score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+      const exacto = coincidencias.find(x => x.score === 100 || normalizarTextoJS(`${x.sitio.nombre} (${x.sitio.id})`) === q);
+      if (exacto) {
+        hid.value = exacto.sitio.id;
+        if (lblConf) {
+          lblConf.innerText = `✓ Inmueble seleccionado: ${exacto.sitio.nombre} (${exacto.sitio.id})`;
+          lblConf.classList.remove("hidden");
+        }
+      } else {
+        hid.value = "";
+        if (lblConf) lblConf.classList.add("hidden");
+      }
+
+      if (coincidencias.length === 0) {
+        dd.innerHTML = `<div class="px-3 py-2 text-[11px] text-slate-400 italic">No hay inmuebles que coincidan con "${escAttr(texto)}"</div>`;
+        dd.classList.remove("hidden");
+        return;
+      }
+
+      dd.innerHTML = coincidencias.slice(0, 8).map(item => `
+        <button type="button" onmousedown="seleccionarSugerenciaRegistroInmueble('${escAttr(item.sitio.id)}', '${escAttr(item.sitio.nombre)}')" class="w-full text-left px-3 py-2 hover:bg-indigo-50 dark:hover:bg-slate-700 transition flex items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-800 dark:text-slate-100 truncate">🏢 ${item.sitio.nombre}</span>
+          <span class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 shrink-0">${item.sitio.id}</span>
+        </button>
+      `).join('');
+      dd.classList.remove("hidden");
+    }
+
+    function seleccionarSugerenciaRegistroInmueble(id, nombre) {
+      const inp = document.getElementById("reg-inmueble-input");
+      const hid = document.getElementById("reg-inmueble");
+      const dd = document.getElementById("dropdown-sugerencias-registro");
+      const lblConf = document.getElementById("lbl-inmueble-reg-confirmado");
+      if (inp) inp.value = `${nombre} (${id})`;
+      if (hid) hid.value = id;
+      if (dd) dd.classList.add("hidden");
+      if (lblConf) {
+        lblConf.innerText = `✓ Inmueble seleccionado: ${nombre} (${id})`;
+        lblConf.classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("click", (ev) => {
+      const dd = document.getElementById("dropdown-sugerencias-registro");
+      const inp = document.getElementById("reg-inmueble-input");
+      if (dd && inp && !dd.contains(ev.target) && ev.target !== inp) {
+        dd.classList.add("hidden");
+      }
+    });
+
     function actualizarDatalistsSitios() {
       const todos = sitiosGlobales || [];
       const autorizados = obtenerSitiosAutorizadosUsuario();
 
-      const renderOpciones = (lista, incluirTodos = false) => {
-        let html = incluirTodos ? `<option value="Todos los Inmuebles">` : '';
-        html += lista.map(s => `<option value="${escAttr(s.nombre)} (${escAttr(s.id)})">`).join('');
-        return html;
-      };
+      const renderOpciones = (lista) => lista.map(s => `<option value="${escAttr(s.nombre)} (${escAttr(s.id)})">`).join('');
 
       const dlGlobal = document.getElementById("datalist-sitios-globales");
-      if (dlGlobal) dlGlobal.innerHTML = renderOpciones(todos, false);
+      if (dlGlobal) dlGlobal.innerHTML = renderOpciones(todos);
 
       const dlAuth = document.getElementById("datalist-sitios-autorizados");
-      if (dlAuth) dlAuth.innerHTML = renderOpciones(autorizados, false);
+      if (dlAuth) dlAuth.innerHTML = renderOpciones(autorizados);
 
-      const esAdminSup = usuarioActivo && usuarioActivo.esAdminMayor === true && !usuarioActivo.esSimulacion;
       const dlOp = document.getElementById("datalist-sitios-operativo");
-      if (dlOp) dlOp.innerHTML = renderOpciones(autorizados, esAdminSup || autorizados.length > 1);
+      if (dlOp) dlOp.innerHTML = renderOpciones(autorizados);
+
+      // Poblar selector rápido permanente del Header (siempre 1 inmueble activo, sin "Todos")
+      const selHeader = document.getElementById("select-rapido-inmueble-header");
+      if (selHeader) {
+        const listaHeader = autorizados.length > 0 ? autorizados : todos;
+        const valPrev = selHeader.value;
+        selHeader.innerHTML = listaHeader.map(s => `<option value="${escAttr(s.id)}">🏢 ${s.nombre} (${s.id})</option>`).join('');
+        if (valPrev && listaHeader.some(s => s.id === valPrev)) {
+          selHeader.value = valPrev;
+        } else if (sitioDashboardActual && listaHeader.some(s => s.id === sitioDashboardActual)) {
+          selHeader.value = sitioDashboardActual;
+        }
+        selHeader.disabled = (listaHeader.length <= 1);
+      }
     }
 
     function resolverSitioDesdeTexto(texto, listaPermitida = null) {
@@ -1788,11 +1882,6 @@
       if (!limpio) return null;
 
       const norm = normalizarTextoJS(limpio);
-      if (norm === "todos" || norm === "todos los inmuebles") {
-        return { id: "TODOS", nombre: "Todos los Inmuebles" };
-      }
-
-      // Buscar coincidencia exacta por "Nombre (ID)", solo Nombre o solo ID
       for (let i = 0; i < lista.length; i++) {
         const s = lista[i];
         const combo = normalizarTextoJS(`${s.nombre} (${s.id})`);
@@ -1805,9 +1894,30 @@
       return null;
     }
 
-    // =======================================================
-    // CONTROL DE GRUPOS Y SUBGRUPOS COLAPSABLES DEL MENÚ LATERAL
-    // =======================================================
+    function cambiarSitioDesdeSelectorGlobal(nuevoSitioId) {
+      if (!nuevoSitioId) return;
+      sitioDashboardActual = nuevoSitioId;
+      const hidOp = document.getElementById("selector-sitio-operativo");
+      const inpOp = document.getElementById("selector-sitio-input");
+      const selHeader = document.getElementById("select-rapido-inmueble-header");
+      const sObj = (sitiosGlobales || []).find(s => s.id === nuevoSitioId);
+
+      if (hidOp) hidOp.value = nuevoSitioId;
+      if (inpOp && sObj) inpOp.value = `${sObj.nombre} (${sObj.id})`;
+      if (selHeader && selHeader.value !== nuevoSitioId) selHeader.value = nuevoSitioId;
+
+      paginaActualModulo = 1;
+      actualizarEtiquetaSitioEnPantalla();
+
+      if (moduloActual === 'MenuRegistro') {
+        abrirMenuVisualRegistro();
+      } else if (!['Dashboard', 'Auditoria', 'Perfiles', 'Geocerca', 'Soporte', 'Usuarios'].includes(moduloActual) && subTabModuloActual === 'registrar') {
+        renderizarTarjetaInvitacionModulo(moduloActual);
+      } else {
+        cargarDatosGlobal(false, true);
+      }
+    }
+
     function toggleGrupoMenu(grupo, forzarEstado = null) {
       const mapCuerpo = {
         obligatorios: 'menu-obligatorios',
@@ -1890,9 +2000,6 @@
       });
     }
 
-    // =======================================================
-    // LIGHTBOX DE CONFIGURACIÓN Y FICHA DE USUARIO (ENGRANE ⚙️)
-    // =======================================================
     function actualizarEstadoBiometriaEnFicha() {
       const btnVincular = document.getElementById("btn-cfg-vincular-bio");
       const badgeVinculada = document.getElementById("cfg-bio-vinculada");
@@ -1939,9 +2046,7 @@
       document.getElementById("modal-configuracion").classList.add("hidden");
     }
 
-    // =======================================================
-    // GEOLOCALIZACIÓN INTERACTIVA, DETECTOR AUTOMÁTICO Y RE-SOLICITUD
-    // =======================================================
+    // GPS
     function actualizarIndicadorGPSHeader(estado) {
       actualizarBannerGPSCaptura();
     }
@@ -2191,6 +2296,94 @@
       }
       return geo;
     }
+    // === [FIN BLOQUE JS-01] ===
+
+
+    // === [INICIO BLOQUE JS-02: API, COLA OFFLINE INDEXEDDB, BIOMETRÍA Y SESIÓN] ===
+    const OFFLINE_DB_NAME = "Seguridad360OfflineDB";
+    const OFFLINE_STORE = "cola_registros";
+
+    function abrirOfflineDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB no disponible"));
+        const req = indexedDB.open(OFFLINE_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(OFFLINE_STORE)) {
+            db.createObjectStore(OFFLINE_STORE, { keyPath: "id", autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function encolarRegistroOffline(accion, payload) {
+      const db = await abrirOfflineDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(OFFLINE_STORE, "readwrite");
+        tx.objectStore(OFFLINE_STORE).add({ accion: accion, payload: payload, fecha: new Date().toISOString() });
+        tx.oncomplete = () => { actualizarBannerColaOffline(); resolve(true); };
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function actualizarBannerColaOffline() {
+      try {
+        const db = await abrirOfflineDB();
+        const tx = db.transaction(OFFLINE_STORE, "readonly");
+        const req = tx.objectStore(OFFLINE_STORE).count();
+        req.onsuccess = () => {
+          const total = req.result || 0;
+          const banner = document.getElementById("banner-offline-cola");
+          const lbl = document.getElementById("lbl-offline-cola-texto");
+          if (!banner || !lbl) return;
+          if (!navigator.onLine || total > 0) {
+            banner.classList.remove("hidden");
+            lbl.innerHTML = `<i data-feather="wifi-off" class="w-3.5 h-3.5"></i> ${!navigator.onLine ? 'Sin Internet • ' : ''}${total} registro(s) pendientes por sincronizar`;
+            feather.replace();
+          } else {
+            banner.classList.add("hidden");
+          }
+        };
+      } catch (e) {}
+    }
+
+    async function sincronizarColaOffline() {
+      if (!navigator.onLine) return alert("⚠️ Aún no tienes conexión a internet.");
+      try {
+        const db = await abrirOfflineDB();
+        const items = await new Promise((resolve, reject) => {
+          const tx = db.transaction(OFFLINE_STORE, "readonly");
+          const req = tx.objectStore(OFFLINE_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        if (items.length === 0) return actualizarBannerColaOffline();
+
+        let enviados = 0;
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          try {
+            await llamarAPI(it.accion, it.payload, true);
+            await new Promise((res) => {
+              const txDel = db.transaction(OFFLINE_STORE, "readwrite");
+              txDel.objectStore(OFFLINE_STORE).delete(it.id);
+              txDel.oncomplete = () => res();
+            });
+            enviados++;
+          } catch (errEnv) {}
+        }
+        actualizarBannerColaOffline();
+        if (enviados > 0) {
+          alert(`✅ Se sincronizaron ${enviados} registro(s) capturados sin conexión.`);
+          recargarDatosForzados();
+        }
+      } catch (e) {}
+    }
+
+    window.addEventListener("online", () => { actualizarBannerColaOffline(); sincronizarColaOffline(); });
+    window.addEventListener("offline", () => { actualizarBannerColaOffline(); });
 
     function cambiarTabAcceso(tab) {
       modoAccesoActual = tab;
@@ -2229,12 +2422,14 @@
       return `${disp} (${so} • ${nav})`;
     }
     
-    async function llamarAPI(accion, payload = {}) {
+    async function llamarAPI(accion, payload = {}, desdeColaOffline = false) {
       const token = sessionStorage.getItem("tok") || "";
-      const accionesConGPS = ["guardarRegistroFormulario", "recibirPaqueteEnCaseta", "validarPinEntregaPaquete", "verificarCodigoAcceso", "loginBiometrico"];
-      const geoMeta = accionesConGPS.includes(accion)
-        ? await obtenerGeolocalizacionYColonia(accion === "guardarRegistroFormulario" || accion === "recibirPaqueteEnCaseta")
-        : (gpsVerificadoActual.valido ? gpsVerificadoActual : { lat: null, lon: null, colonia: "Consulta operativa", dispositivo: obtenerInfoDispositivo() });
+      const accionesConGPS = ["guardarRegistroFormulario", "recibirPaqueteEnCaseta", "validarPinEntregaPaquete", "verificarCodigoAcceso", "loginBiometrico", "marcarSalidaAcceso", "registrarRetornoRuta"];
+      const geoMeta = desdeColaOffline
+        ? (payload.meta || {})
+        : (accionesConGPS.includes(accion)
+            ? await obtenerGeolocalizacionYColonia(accion === "guardarRegistroFormulario" || accion === "recibirPaqueteEnCaseta")
+            : (gpsVerificadoActual.valido ? gpsVerificadoActual : { lat: null, lon: null, colonia: "Consulta operativa", dispositivo: obtenerInfoDispositivo() }));
 
       payload.meta = Object.assign({}, geoMeta, payload.meta || {});
       const respuesta = await fetch(URL_BACKEND_APPSCRIPT, { 
@@ -2269,9 +2464,7 @@
       if (moduloActual !== 'Dashboard' && moduloActual !== 'Auditoria' && subTabModuloActual !== 'historial') return;
 
       const rango = obtenerRangoFechasActivo();
-      const selSitio = moduloActual === 'Dashboard'
-        ? (sitioDashboardActual || "SIT-MASTER")
-        : (document.getElementById("selector-sitio-operativo")?.value || "TODOS");
+      const selSitio = sitioDashboardActual || document.getElementById("select-rapido-inmueble-header")?.value || "SIT-MASTER";
       const cacheKey = `${moduloActual}_${modoFechaActual}_${rango.ini}_${rango.fin || ''}_${selSitio}`;
 
       try {
@@ -2285,7 +2478,7 @@
           procesarYRenderizarLogs(res, true); 
         } 
         else { 
-          const res = await llamarAPI("obtenerDatosModulo", { modulo: moduloActual, periodo: modoFechaActual, fechaFiltroStr: rango.ini, fechaFinStr: rango.fin, silencioso: true }); 
+          const res = await llamarAPI("obtenerDatosModulo", { modulo: moduloActual, periodo: modoFechaActual, fechaFiltroStr: rango.ini, fechaFinStr: rango.fin, sitioId: selSitio, silencioso: true }); 
           cacheModulos[cacheKey] = res;
           registrosTodos = res.datos || []; 
           poblarSelectoresEstatus(registrosTodos);
@@ -2303,9 +2496,7 @@
       if (document.getElementById("lbl-ultima-sinc")) document.getElementById("lbl-ultima-sinc").innerText = `Sincronizado: ${h < 10 ? '0' + h : h}:${m}:${s} ${ampm}`;
     }
 
-    // =======================================================
-    // AUTENTICACIÓN BIOMÉTRICA (COMPATIBILIDAD MULTI-DISPOSITIVO)
-    // =======================================================
+    // BIOMETRÍA
     function bufferToBase64Url(buffer) {
       const bytes = new Uint8Array(buffer);
       let binary = '';
@@ -2325,16 +2516,16 @@
     function traducirErrorBiometrico(err) {
       if (!err) return "Error desconocido en el sensor biométrico.";
       if (window.self !== window.top) {
-        return "La biometría no está permitida dentro de iframes. Abre la aplicación directamente desde tu enlace HTTPS de GitHub Pages.";
+        return "La biometría no está permitida dentro de iframes. Abre la aplicación directamente desde tu enlace HTTPS.";
       }
       if (err.name === "NotAllowedError") {
-        return "Operación cancelada, tiempo agotado o huella no reconocida. Intenta nuevamente desde Configuración.";
+        return "Operación cancelada, tiempo agotado o huella no reconocida.";
       }
       if (err.name === "NotSupportedError" || err.name === "ConstraintError") {
-        return "Este navegador o equipo no tiene configurado un bloqueo biométrico / PIN compatible.";
+        return "Este navegador o equipo no tiene configurado un bloqueo biométrico compatible.";
       }
       if (err.name === "SecurityError") {
-        return "Error de seguridad de dominio (HTTPS). Verifica que estés entrando desde tu URL oficial.";
+        return "Error de seguridad de dominio (HTTPS).";
       }
       return err.message || "No se pudo validar la biometría.";
     }
@@ -2374,7 +2565,7 @@
       if (!window.PublicKeyCredential) return alert("Dispositivo sin soporte biométrico.");
       if (!usuarioActivo) return alert("Inicia sesión primero.");
       if (window.self !== window.top) {
-        return alert("⚠️ Para vincular tu huella debes abrir la aplicación directamente desde tu URL de GitHub Pages.");
+        return alert("⚠️ Para vincular tu huella debes abrir la aplicación directamente desde tu URL oficial.");
       }
       try {
         const challenge = new Uint8Array(32);
@@ -2473,11 +2664,15 @@
         const nom = document.getElementById("reg-nombre").value.trim();
         const rol = document.getElementById("reg-rol").value;
         const inmTxt = document.getElementById("reg-inmueble-input").value.trim();
+        const hidId = document.getElementById("reg-inmueble").value.trim();
         const dep = String(document.getElementById("reg-departamento").value).trim();
 
-        const sitioMatch = resolverSitioDesdeTexto(inmTxt, sitiosGlobales);
+        const sitioMatch = hidId
+          ? (sitiosGlobales || []).find(s => s.id === hidId)
+          : resolverSitioDesdeTexto(inmTxt, sitiosGlobales);
+
         if (!nom) return msgEl.innerText = "Ingresa tu nombre completo.";
-        if (!sitioMatch || sitioMatch.id === "TODOS") return msgEl.innerText = "Selecciona un inmueble válido de la lista desplegable.";
+        if (!sitioMatch) return msgEl.innerText = "Escribe y selecciona un inmueble real de las sugerencias desplegables.";
         if (rol === 'Residente' && !dep) return msgEl.innerText = "Ingresa tu departamento o casa (obligatorio).";
 
         document.getElementById("reg-inmueble").value = sitioMatch.id;
@@ -2625,42 +2820,30 @@
     function seleccionarSitioDashboardPorTexto(texto) {
       const sitiosDisp = obtenerSitiosAutorizadosUsuario();
       const match = resolverSitioDesdeTexto(texto, sitiosDisp);
-      if (match && match.id !== "TODOS" && match.id !== sitioDashboardActual) {
-        sitioDashboardActual = match.id;
-        const inpOp = document.getElementById("selector-sitio-operativo");
-        const inpOpTxt = document.getElementById("selector-sitio-input");
-        if (inpOp) inpOp.value = match.id;
-        if (inpOpTxt) inpOpTxt.value = `${match.nombre} (${match.id})`;
-        actualizarEtiquetaSitioEnPantalla();
-        cargarDatosGlobal(false, true);
+      if (match && match.id !== sitioDashboardActual) {
+        cambiarSitioDesdeSelectorGlobal(match.id);
       }
     }
 
     function actualizarEtiquetaSitioEnPantalla() {
       const lblBanner = document.getElementById("lbl-sitio-actual-banner");
-      const valSitioOp = document.getElementById("selector-sitio-operativo")?.value;
+      const selHeader = document.getElementById("select-rapido-inmueble-header");
 
       poblarSelectorSitiosDashboard();
 
-      if (!lblBanner) return;
-      if (moduloActual === 'Dashboard') {
-        const sObj = (sitiosGlobales || []).find(s => s.id === sitioDashboardActual);
-        lblBanner.innerText = sObj ? sObj.nombre : (sitioDashboardActual || "Instalación Principal");
-      } else if (valSitioOp && valSitioOp !== "TODOS") {
-        const sObj = (sitiosGlobales || []).find(s => s.id === valSitioOp);
-        lblBanner.innerText = sObj ? sObj.nombre : valSitioOp;
-      } else if (valSitioOp === "TODOS") {
-        lblBanner.innerText = "Todos los Inmuebles";
-      } else {
-        lblBanner.innerText = obtenerNombreInmuebleUsuarioActual();
-      }
+      const idActivo = sitioDashboardActual || (selHeader ? selHeader.value : "SIT-MASTER");
+      const sObj = (sitiosGlobales || []).find(s => s.id === idActivo);
+      const textoSitio = sObj ? `${sObj.nombre} (${sObj.id})` : (idActivo || "Instalación Principal");
+
+      if (lblBanner) lblBanner.innerText = textoSitio;
+      if (selHeader && selHeader.value !== idActivo) selHeader.value = idActivo;
     }
     
-    // INICIAR APLICACIÓN
     async function iniciarApp() {
       const t = sessionStorage.getItem("tok"); if (!t) return;
       document.getElementById("loginView").classList.add("hidden");
       iniciarObservadorPermisoGPS();
+      actualizarBannerColaOffline();
       try {
         const [res, sitiosResp, perfilesResp] = await Promise.all([
           llamarAPI("validarSesion"),
@@ -2701,21 +2884,18 @@
         const esResidente = usuarioActivo.rol.toLowerCase() === 'residente';
         
         const sitiosAut = obtenerSitiosAutorizadosUsuario();
-        if (sitiosAut.length === 1 && !esAdminSuperior) {
-          hidSitio.value = sitiosAut[0].id;
-          if (inpSitioOp) inpSitioOp.value = `${sitiosAut[0].nombre} (${sitiosAut[0].id})`;
-          sitioDashboardActual = sitiosAut[0].id;
-          cajaSel.classList.add("hidden");
-        } else if (sitiosAut.length > 0) {
-          hidSitio.value = "TODOS";
-          if (inpSitioOp) inpSitioOp.value = "Todos los Inmuebles";
-          sitioDashboardActual = sitiosAut[0].id;
-          cajaSel.classList.remove("hidden");
+        const sitioInicial = sitiosAut.length > 0
+          ? sitiosAut[0]
+          : (sitiosGlobales.length > 0 ? sitiosGlobales[0] : { id: "SIT-MASTER", nombre: "Instalación Principal" });
+
+        sitioDashboardActual = sitioInicial.id;
+        if (hidSitio) hidSitio.value = sitioInicial.id;
+        if (inpSitioOp) inpSitioOp.value = `${sitioInicial.nombre} (${sitioInicial.id})`;
+
+        if (sitiosAut.length <= 1 && !esAdminSuperior) {
+          if (cajaSel) cajaSel.classList.add("hidden");
         } else {
-          hidSitio.value = "";
-          if (inpSitioOp) inpSitioOp.value = "";
-          sitioDashboardActual = sitiosGlobales.length > 0 ? sitiosGlobales[0].id : "SIT-MASTER";
-          cajaSel.classList.remove("hidden");
+          if (cajaSel) cajaSel.classList.remove("hidden");
         }
         actualizarEtiquetaSitioEnPantalla();
 
@@ -2731,8 +2911,7 @@
           document.getElementById("lbl-simulando-a").innerText = `${usuarioTag} • ${nombreSedeSim}${deptoTag}`;
           const inpBannerSitio = document.getElementById("sim-banner-sitio-input");
           if (inpBannerSitio) {
-            if (sitiosAut.length === 1) inpBannerSitio.value = `${sitiosAut[0].nombre} (${sitiosAut[0].id})`;
-            else inpBannerSitio.value = "";
+            inpBannerSitio.value = `${sitioInicial.nombre} (${sitioInicial.id})`;
           }
           const inpBannerDepto = document.getElementById("sim-banner-depto");
           if (inpBannerDepto) {
@@ -2884,10 +3063,10 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
     }
+    // === [FIN BLOQUE JS-02] ===
 
-    // =======================================================
-    // BANNER DISCRETO Y COLAPSABLE DE SIMULACIÓN
-    // =======================================================
+
+    // === [INICIO BLOQUE JS-03: NAVEGACIÓN, DASHBOARD, BITÁCORAS CONSOLIDADO Y SALIDA/RETORNO] ===
     function toggleColapsarBannerSimulacion() {
       const panel = document.getElementById("banner-sim-contenido-expandido");
       const ico = document.getElementById("ico-toggle-banner-sim");
@@ -2908,32 +3087,13 @@
       const deptoSim = document.getElementById("sim-banner-depto")?.value.trim() || "";
       if (!perfil) return alert("Selecciona un perfil.");
 
-      let sitioId = "TODOS";
+      let sitioId = sitioDashboardActual || "SIT-MASTER";
       if (sitioTxt) {
         const sMatch = resolverSitioDesdeTexto(sitioTxt, sitiosGlobales);
         if (!sMatch) return alert("El inmueble escrito no coincide con ningún sitio registrado.");
         sitioId = sMatch.id;
       }
       ejecutarSimulacion('rol', perfil, sitioId, deptoSim, true);
-    }
-
-    // =======================================================
-    // MENÚ PRINCIPAL VISUAL DE REGISTRO
-    // =======================================================
-    function abrirAccionPrincipalRegistro() {
-      const creables = obtenerModulosCreablesUsuario();
-      if (creables.length === 0) {
-        return alert("⚠️ Tu perfil no tiene módulos habilitados para registrar actividades.");
-      }
-      if (moduloActual === 'REG_Pagos_Validacion') {
-        alert("💡 Selecciona un comprobante con estatus 'Por Validar' en la tabla y pulsa el botón verde 'Conciliar'.");
-        return;
-      }
-      if (creables.includes(moduloActual) && !['Dashboard', 'MenuRegistro', 'Auditoria', 'Perfiles', 'Geocerca', 'Soporte', 'Usuarios'].includes(moduloActual)) {
-        abrirModalFormularioCaptura(moduloActual);
-      } else {
-        abrirMenuVisualRegistro();
-      }
     }
 
     function abrirMenuVisualRegistro() {
@@ -3027,9 +3187,6 @@
       cambiarModulo(moduloClave, info.titulo, linkMatch || null, 'historial');
     }
 
-    // =======================================================
-    // PESTAÑAS DE MÓDULO: REGISTRAR vs HISTORIAL
-    // =======================================================
     function renderizarTarjetaInvitacionModulo(moduloClave) {
       const cont = document.getElementById("card-invitacion-registro-modulo");
       if (!cont) return;
@@ -3120,22 +3277,11 @@
     function cambiarSitioOperativoPorTexto(texto) {
       const sitiosAut = obtenerSitiosAutorizadosUsuario();
       const match = resolverSitioDesdeTexto(texto, sitiosAut);
-      const hid = document.getElementById("selector-sitio-operativo");
       if (!match) {
         alert("⚠️ Escribe y selecciona un inmueble válido de la lista desplegable.");
         return;
       }
-      if (hid) hid.value = match.id;
-      if (match.id !== "TODOS") sitioDashboardActual = match.id;
-      paginaActualModulo = 1;
-      actualizarEtiquetaSitioEnPantalla();
-      if (moduloActual === 'MenuRegistro') {
-        abrirMenuVisualRegistro();
-      } else if (!['Dashboard', 'Auditoria', 'Perfiles', 'Geocerca', 'Soporte', 'Usuarios'].includes(moduloActual) && subTabModuloActual === 'registrar') {
-        renderizarTarjetaInvitacionModulo(moduloActual);
-      } else {
-        cargarDatosGlobal(false, true);
-      }
+      cambiarSitioDesdeSelectorGlobal(match.id);
     }
 
     async function reconstruirResumenDesdeDashboard() {
@@ -3193,18 +3339,13 @@
       const badge = document.getElementById("badge-rango-semana");
       if (!badge) return;
       const rango = calcularRangoSemanaISO(valSem);
-      if (rango) {
-        badge.innerText = `Del ${rango.inicioStr} al ${rango.finStr}`;
-      } else {
-        badge.innerText = "";
-      }
+      badge.innerText = rango ? `Del ${rango.inicioStr} al ${rango.finStr}` : "";
     }
     
     function establecerFechasPredeterminadas() {
       const hoy = new Date(), anio = hoy.getFullYear(), mes = String(hoy.getMonth() + 1).padStart(2, '0'), dia = String(hoy.getDate()).padStart(2, '0');
       const fechaHoyStr = `${anio}-${mes}-${dia}`; 
       document.getElementById("input-dia").value = fechaHoyStr;
-      
       document.getElementById("input-semana").value = obtenerSemanaISOActual();
       actualizarEtiquetaSemana();
       document.getElementById("input-mes").value = `${anio}-${mes}`;
@@ -3366,9 +3507,7 @@
       const moduloSolicitado = moduloActual;
       const rango = obtenerRangoFechasActivo();
       let valFecha = rango.ini, valFechaFin = rango.fin;
-      let selSitio = moduloSolicitado === 'Dashboard'
-        ? (sitioDashboardActual || "SIT-MASTER")
-        : (document.getElementById("selector-sitio-operativo")?.value || "TODOS");
+      let selSitio = sitioDashboardActual || document.getElementById("select-rapido-inmueble-header")?.value || "SIT-MASTER";
       
       const cacheKey = `${moduloSolicitado}_${modoFechaActual}_${valFecha}_${valFechaFin || ''}_${selSitio}`;
       if (!forzarRecarga && cacheModulos[cacheKey]) { 
@@ -3396,7 +3535,7 @@
           if (moduloActual === 'Dashboard') renderizarDashboard(res); 
         } 
         else { 
-          const res = await llamarAPI("obtenerDatosModulo", { modulo: moduloSolicitado, periodo: modoFechaActual, fechaFiltroStr: valFecha, fechaFinStr: valFechaFin }); 
+          const res = await llamarAPI("obtenerDatosModulo", { modulo: moduloSolicitado, periodo: modoFechaActual, fechaFiltroStr: valFecha, fechaFinStr: valFechaFin, sitioId: selSitio }); 
           if (moduloActual !== moduloSolicitado) return;
           if (res.error) {
             document.getElementById("loader").classList.add("hidden");
@@ -3447,9 +3586,6 @@
       dl.innerHTML = Object.keys(correosMap).sort().map(c => `<option value="${escAttr(c)}">${escAttr(correosMap[c])}</option>`).join('');
     }
     
-    // =======================================================
-    // RENDERIZADO DEL DASHBOARD POR INMUEBLE
-    // =======================================================
     function obtenerIndicadoresActivosSitioActual() {
       const todos = ['chk', 'acc', 'ron', 'cie', 'paq', 'pag', 'rut', 'sal', 'inc'];
       const sObj = (sitiosGlobales || []).find(s => s.id === sitioDashboardActual);
@@ -3799,7 +3935,7 @@
 
       let est = document.getElementById("select-estatus-filtro") ? document.getElementById("select-estatus-filtro").value : "";
       let correoFiltro = (document.getElementById("input-filtro-correo-modulo")?.value || "").toLowerCase().trim();
-      let selSitio = document.getElementById("selector-sitio-operativo") ? document.getElementById("selector-sitio-operativo").value : "TODOS";
+      let selSitio = sitioDashboardActual || document.getElementById("select-rapido-inmueble-header")?.value || "SIT-MASTER";
       const esResidente = usuarioActivo && usuarioActivo.rol.toLowerCase() === 'residente';
       const esVigilante = usuarioActivo && usuarioActivo.rol.toLowerCase() === 'vigilante';
       const inmsPermitidos = (usuarioActivo && usuarioActivo.inmuebles) ? usuarioActivo.inmuebles : [];
@@ -3995,9 +4131,30 @@
       }
     }
 
-    // =======================================================
-    // EDICIÓN Y ELIMINACIÓN DE REGISTROS
-    // =======================================================
+    async function marcarSalidaVisitanteDirecto(folio, nombreVisitante) {
+      if (!confirm(`¿Registrar salida ahora para "${nombreVisitante}" (${folio})?`)) return;
+      try {
+        const res = await llamarAPI("marcarSalidaAcceso", { folio: folio });
+        alert(res.mensaje || "✅ Salida registrada.");
+        recargarDatosForzados();
+      } catch (err) {
+        alert("Error: " + err.message);
+      }
+    }
+
+    async function registrarRetornoUnidadDirecto(folio, unidadDesc) {
+      const kmFinal = prompt(`Registrar retorno de "${unidadDesc}" (${folio}).\n\nIngresa el kilometraje final del odómetro:`);
+      if (kmFinal === null) return;
+      if (!kmFinal.trim() || isNaN(Number(kmFinal))) return alert("⚠️ Ingresa un número de kilometraje válido.");
+      try {
+        const res = await llamarAPI("registrarRetornoRuta", { folio: folio, kmFinal: kmFinal.trim() });
+        alert(res.mensaje || "✅ Retorno registrado.");
+        recargarDatosForzados();
+      } catch (err) {
+        alert("Error: " + err.message);
+      }
+    }
+
     function abrirModalEditarRegistro(item) {
       if (!tienePermiso('edicion', moduloActual)) {
         return alert("⚠️ Tu perfil no tiene permiso para editar registros en este módulo.");
@@ -4016,7 +4173,7 @@
       if (moduloActual === 'REG_Reloj_Checador') {
         cont.innerHTML = `
           <div><label class="${baseLbl}">Turno:</label><select id="ed-turno" class="${baseSelect}"><option ${raw.turno==='Matutino'?'selected':''}>Matutino</option><option ${raw.turno==='Vespertino'?'selected':''}>Vespertino</option><option ${raw.turno==='Nocturno'?'selected':''}>Nocturno</option></select></div>
-          <div><label class="${baseLbl}">Tipo de Pase de Lista:</label><select id="ed-tipo-reg" class="${baseSelect}"><option value="Entrada Turno" ${raw.tipo_registro==='Entrada Turno'?'selected':''}>✅ Entrada de Turno</option><option value="Salida de Comida" ${raw.tipo_registro==='Salida de Comida'?'selected':''}>🍽️ Salida de Comida</option><option value="Entrada de Comida" ${raw.tipo_registro==='Entrada de Comida'?'selected':''}>🔙 Entrada de Comida</option><option value="Salida Turno" ${raw.tipo_registro==='Salida Turno'?'selected':''}>🚪 Salida de Turno</option></select></div>`;
+          <div><label class="${baseLbl}">Último Pase de Lista:</label><select id="ed-tipo-reg" class="${baseSelect}"><option value="Entrada Turno" ${raw.tipo_registro==='Entrada Turno'?'selected':''}>✅ Entrada de Turno</option><option value="Salida de Comida" ${raw.tipo_registro==='Salida de Comida'?'selected':''}>🍽️ Salida de Comida</option><option value="Entrada de Comida" ${raw.tipo_registro==='Entrada de Comida'?'selected':''}>🔙 Entrada de Comida</option><option value="Salida Turno" ${raw.tipo_registro==='Salida Turno'?'selected':''}>🚪 Salida de Turno</option></select></div>`;
       } else if (moduloActual === 'REG_Control_Accesos') {
         cont.innerHTML = `
           <div class="grid grid-cols-2 gap-3">
@@ -4264,15 +4421,16 @@
       const puedeRecepcionCaseta = tienePermiso('edicion', 'REG_Paqueteria_Recepcion') || tienePermiso('edicion', 'REG_Paqueteria');
       const puedeSolicitudResidente = tienePermiso('lectura', 'REG_Paqueteria_Solicitud') && rolActivo === 'residente';
       const puedeValidarPagos = tienePermiso('edicion', 'REG_Pagos_Validacion') || tienePermiso('edicion', 'REG_Pagos');
+      const esModuloVideo = (moduloActual === 'REG_Reloj_Checador' || moduloActual === 'REG_Rondines');
 
       const filasHTML = [];
       const tarjetasHTML = [];
 
       paginaItems.forEach(i => {
-        let esAlerta = i.alerta !== null || i.estatus.toLowerCase().includes('hallazgo') || i.estatus.toLowerCase().includes('no cumple') || i.estatus.toLowerCase().includes('crítico') || i.estatus === 'Rechazado';
+        let esAlerta = i.alerta !== null || i.estatus.toLowerCase().includes('hallazgo') || i.estatus.toLowerCase().includes('no cumple') || i.estatus.toLowerCase().includes('crítico') || i.estatus === 'Rechazado' || i.estatus.includes('Incompleto');
         let esEsperaPaquete = (i.estatus === 'Esperando Llegada' || i.estatus === 'Por Validar' || i.estatus === 'En Comida');
-        let esEnCaseta = (i.estatus === 'En Caseta' || i.estatus === 'Aprobado' || i.estatus === 'Regreso Comida');
-        let esEntregado = (i.estatus === 'Entregado');
+        let esEnCaseta = (i.estatus === 'En Caseta' || i.estatus === 'Aprobado' || i.estatus === 'Jornada Completa' || i.estatus === 'En Turno');
+        let esEntregado = (i.estatus === 'Entregado' || i.estatus === 'Salió' || i.estatus === 'Disponible');
         let esRezagado = i.es_rezagado === true;
         let esSinLlegar = i.es_sin_llegar === true;
 
@@ -4296,14 +4454,17 @@
                       ? 'border-l-4 border-l-indigo-400 dark:border-l-indigo-600 border-slate-200 dark:border-slate-800'
                       : (esAlerta ? 'border-l-4 border-l-rose-500 dark:border-l-rose-600 border-slate-200 dark:border-slate-800' : 'border-slate-200 dark:border-slate-800'))));
         
-        const directImg = i.evidencia.urlImagenDirecta || '';
+        const directImg = esModuloVideo ? '' : (i.evidencia.urlImagenDirecta || '');
+        const labelBtnEv = esModuloVideo ? 'Ver Video' : (moduloActual === 'REG_Control_Accesos' ? 'Ver INE / ID' : 'Evidencia');
+        const icoBtnEv = esModuloVideo ? 'video' : 'eye';
+
         let btnEvidencia = i.evidencia.tipo === 'video'
-          ? `<button onclick="abrirLightbox('${escAttr(i.evidencia.urlPreview)}', '${escAttr(i.folio + ' - ' + i.responsable)}', '${escAttr(i.evidencia.urlOriginal)}', '${escAttr(directImg)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white font-semibold rounded-lg text-xs inline-flex items-center gap-1 shadow-sm transition"><i data-feather="eye" class="w-3.5 h-3.5"></i> Evidencia</button>`
+          ? `<button onclick="abrirLightbox('${escAttr(i.evidencia.urlPreview)}', '${escAttr(i.folio + ' - ' + i.responsable)}', '${escAttr(i.evidencia.urlOriginal)}', '${escAttr(directImg)}')" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white font-semibold rounded-lg text-xs inline-flex items-center gap-1 shadow-sm transition whitespace-nowrap"><i data-feather="${icoBtnEv}" class="w-3.5 h-3.5"></i> ${labelBtnEv}</button>`
           : (i.evidencia.tipo === 'carpeta' ? `<a href="${escAttr(i.evidencia.urlOriginal)}" target="_blank" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-medium rounded-lg text-xs inline-flex items-center gap-1 transition"><i data-feather="folder" class="w-3.5 h-3.5"></i> Carpeta</a>` : `<span class="text-slate-400 dark:text-slate-500 text-[11px] italic">Sin archivo</span>`);
         
         let badgeOrigen = "";
         if (i.origen && i.origen.includes("Simulación")) {
-          badgeOrigen = `<span class="bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 px-1.5 py-0.5 rounded text-[9px] font-bold border border-amber-300 dark:border-amber-700 ml-1">SIMULACIÓN</span>`;
+          badgeOrigen = `<span title="${escAttr(i.origen)}" class="bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 px-1.5 py-0.5 rounded text-[9px] font-bold border border-amber-300 dark:border-amber-700 ml-1">SIMULACIÓN</span>`;
         } else if (i.origen === "Formulario Web") {
           badgeOrigen = `<span class="bg-indigo-50 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 px-1.5 py-0.5 rounded text-[9px] font-bold border border-indigo-100 dark:border-indigo-800/50 ml-1">WEB</span>`;
         } else {
@@ -4320,7 +4481,32 @@
         let cardAccion = btnEvidencia;
         const itemJson = escAttr(JSON.stringify(i));
 
-        if (esModuloPaqueteria(moduloActual)) {
+        // Botones directos por marca de checada para Admin/Supervisión
+        if (moduloActual === 'REG_Reloj_Checador' && Array.isArray(i.evidencias_marcas) && i.evidencias_marcas.length > 0) {
+          const btnsMarcas = i.evidencias_marcas.map(m => {
+            const evM = m.evidencia || {};
+            if (!evM.urlPreview) return '';
+            const tituloVideo = `${i.fecha} • ${m.etiqueta} (${m.hora}) - ${i.responsable}`;
+            return `<button onclick="abrirLightbox('${escAttr(evM.urlPreview)}', '${escAttr(tituloVideo)}', '${escAttr(evM.urlOriginal)}', '')" title="Ver video de ${escAttr(m.etiqueta)} (${escAttr(m.hora)})" class="px-2 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-[10px] inline-flex items-center gap-1 shadow-sm transition whitespace-nowrap"><i data-feather="video" class="w-3 h-3"></i> ${m.etiqueta.split(' ')[0]}</button>`;
+          }).join('');
+          if (btnsMarcas) {
+            celdaAccion = `<div class="inline-flex flex-wrap justify-end gap-1">${btnsMarcas}</div>`;
+            cardAccion = `<div class="flex flex-wrap gap-1">${btnsMarcas}</div>`;
+          }
+        } else if (moduloActual === 'REG_Control_Accesos') {
+          if (i.estatus === 'Dentro de Planta' && tienePermiso('creacion', 'REG_Control_Accesos')) {
+            const btnSal = `<button onclick="marcarSalidaVisitanteDirecto('${escAttr(i.folio)}', '${escAttr(i.titulo)}')" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-lg text-xs inline-flex items-center gap-1 shadow-sm transition whitespace-nowrap"><i data-feather="log-out" class="w-3.5 h-3.5"></i> Marcar Salida</button>`;
+            celdaAccion = `<div class="inline-flex gap-1.5 items-center">${btnEvidencia}${btnSal}</div>`;
+            cardAccion = `<div class="inline-flex gap-1.5 items-center">${btnEvidencia}${btnSal}</div>`;
+          } else {
+            celdaAccion = btnEvidencia;
+            cardAccion = btnEvidencia;
+          }
+        } else if (moduloActual === 'REG_Unidades_Rutas' && i.estatus === 'En Ruta' && tienePermiso('creacion', 'REG_Unidades_Rutas')) {
+          const btnRet = `<button onclick="registrarRetornoUnidadDirecto('${escAttr(i.folio)}', '${escAttr(i.titulo)}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-lg text-xs inline-flex items-center gap-1 shadow-sm transition whitespace-nowrap"><i data-feather="flag" class="w-3.5 h-3.5"></i> Registrar Retorno</button>`;
+          celdaAccion = `<div class="inline-flex gap-1.5 items-center">${btnEvidencia}${btnRet}</div>`;
+          cardAccion = `<div class="inline-flex gap-1.5 items-center">${btnEvidencia}${btnRet}</div>`;
+        } else if (esModuloPaqueteria(moduloActual)) {
           if (esEsperaPaquete && puedeRecepcionCaseta && moduloActual !== 'REG_Paqueteria_Solicitud') {
             celdaAccion = `<button onclick="abrirModalRecepcionPaquete(${itemJson})" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs inline-flex items-center gap-1.5 shadow-sm transition whitespace-nowrap"><i data-feather="inbox" class="w-3.5 h-3.5"></i> Recibir en Caseta</button>`;
             cardAccion = celdaAccion;
@@ -4377,7 +4563,7 @@
                 <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 block">${i.hora}</span>
                 <span class="text-[10px] text-slate-500 dark:text-slate-400">${i.turno ? 'Turno: ' + i.turno : ''}</span>
             </td>
-            <td class="px-4 py-3"><p class="font-bold text-slate-800 dark:text-slate-200 text-xs">${i.titulo}</p><p class="text-[11px] text-slate-500 dark:text-slate-400">${i.subtitulo}</p>${etiquetaAlerta}</td>
+            <td class="px-4 py-3"><p class="font-bold text-slate-800 dark:text-slate-200 text-xs">${i.titulo}</p><p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${i.subtitulo}</p>${etiquetaAlerta}</td>
             <td class="px-4 py-3 whitespace-nowrap text-slate-700 dark:text-slate-300">
               <span class="block font-semibold"><i data-feather="user" class="w-3.5 h-3.5 inline mr-1 text-slate-400 dark:text-slate-500"></i>${i.responsable}</span>
               ${correoMostrar ? `<span class="block text-[10px] font-mono text-indigo-600 dark:text-indigo-400 mt-0.5">${correoMostrar}</span>` : ''}
@@ -4394,7 +4580,7 @@
                 <div class="flex flex-wrap gap-1.5 items-center justify-end"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${bgBadge}">${textoEstatus}</span>${accionFinalCard}</div>
             </div>
             <h4 class="text-sm font-semibold text-slate-800 dark:text-slate-200 mt-2">${i.titulo}</h4>
-            <p class="text-xs text-slate-500 dark:text-slate-400">${i.subtitulo}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${i.subtitulo}</p>
             <div class="flex flex-col sm:flex-row justify-between sm:items-center mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 gap-1">
                 <div>
                   <span class="font-medium text-slate-600 dark:text-slate-300 block"><i data-feather="user" class="w-3.5 h-3.5 inline mr-1 text-slate-400 dark:text-slate-500"></i> ${i.responsable}</span>
@@ -4409,27 +4595,12 @@
       cTar.innerHTML = tarjetasHTML.join('');
       feather.replace();
     }
+    // === [FIN BLOQUE JS-03] ===
 
-    // =======================================================
-    // MOTOR UNIFICADO DE CÁMARA CON MARCA DE AGUA Y GPS OBLIGATORIO
-    // =======================================================
+
+    // === [INICIO BLOQUE JS-04: CÁMARA MARCA DE AGUA (1 MIN CHECADOR / 3 MIN RONDINES), PAQUETERÍA CON RESPALDO OTP Y CAPTURA] ===
     function obtenerNombreInmuebleUsuarioActual() {
-      if (moduloActual === 'Dashboard' && sitioDashboardActual) {
-        const sDash = sitiosGlobales.find(s => s.id === sitioDashboardActual);
-        return sDash ? `${sDash.nombre} (${sDash.id})` : sitioDashboardActual;
-      }
-
-      const modalCap = document.getElementById("modal-captura");
-      const selFormSitio = document.getElementById("form-sitio-selector");
-      if (modalCap && !modalCap.classList.contains("hidden") && selFormSitio && selFormSitio.value && selFormSitio.value !== "TODOS") {
-        const sForm = sitiosGlobales.find(s => s.id === selFormSitio.value);
-        return sForm ? `${sForm.nombre} (${sForm.id})` : selFormSitio.value;
-      }
-
-      const selSitio = document.getElementById("selector-sitio-operativo");
-      let idSitio = (selSitio && selSitio.value && selSitio.value !== "TODOS")
-        ? selSitio.value
-        : (usuarioActivo && usuarioActivo.inmuebles && usuarioActivo.inmuebles[0] ? usuarioActivo.inmuebles[0] : "SIT-MASTER");
+      const idSitio = sitioDashboardActual || document.getElementById("select-rapido-inmueble-header")?.value || (usuarioActivo && usuarioActivo.inmuebles && usuarioActivo.inmuebles[0] ? usuarioActivo.inmuebles[0] : "SIT-MASTER");
       const sObj = sitiosGlobales.find(s => s.id === idSitio);
       return sObj ? `${sObj.nombre} (${sObj.id})` : idSitio;
     }
@@ -4582,7 +4753,7 @@
 
       try {
         wmEstado.recorder = mimeElegido
-          ? new MediaRecorder(canvasStream, { mimeType: mimeElegido, videoBitsPerSecond: 1100000 })
+          ? new MediaRecorder(canvasStream, { mimeType: mimeElegido, videoBitsPerSecond: 750000 })
           : new MediaRecorder(canvasStream);
       } catch (e) {
         wmEstado.recorder = new MediaRecorder(canvasStream);
@@ -4626,14 +4797,16 @@
       if (btnGrab) btnGrab.classList.add("hidden");
       if (btnDet) btnDet.classList.remove("hidden");
 
+      const maxSegundos = (prefix === 'ron') ? 180 : 60; // 3 min Rondines, 1 min Checador
+      const maxMinTexto = (prefix === 'ron') ? '03:00' : '01:00';
       let segs = 0;
-      lblEstado.innerText = "🔴 GRABANDO: 00:00";
+      lblEstado.innerText = `🔴 GRABANDO: 00:00 / ${maxMinTexto}`;
       wmEstado.timerInterval = setInterval(() => {
         segs++;
         const m = String(Math.floor(segs / 60)).padStart(2, '0');
         const s = String(segs % 60).padStart(2, '0');
-        lblEstado.innerText = `🔴 GRABANDO: ${m}:${s}`;
-        if (segs >= 45) detenerGrabacionVideoWatermark(prefix);
+        lblEstado.innerText = `🔴 GRABANDO: ${m}:${s} / ${maxMinTexto}`;
+        if (segs >= maxSegundos) detenerGrabacionVideoWatermark(prefix);
       }, 1000);
     }
 
@@ -4705,7 +4878,7 @@
       });
     }
     
-    // RECEPCIÓN DE PAQUETE EN CASETA
+    // PAQUETERÍA
     function abrirModalRecepcionPaquete(item) {
       detenerCamaraWatermark();
       wmEstado.base64 = null;
@@ -4770,10 +4943,6 @@
           return;
         }
         const file = fileInput.files[0];
-        if (file.size > 20 * 1024 * 1024) {
-          errEl.innerText = "⚠️ La fotografía es demasiado pesada (Máximo 20MB).";
-          return;
-        }
         btn.disabled = true;
         btn.innerText = "Estampando marca de agua...";
         try {
@@ -4788,19 +4957,11 @@
       btn.innerText = "Guardando y notificando al residente...";
 
       try {
-        const datosRecepcion = {
-          casillero: casillero,
-          archivoBase64: base64Final,
-          archivoNombre: nombreFinal,
-          archivoMime: mimeFinal
-        };
-
         const res = await llamarAPI("recibirPaqueteEnCaseta", {
           folio: paqueteSeleccionadoRecepcion.folio,
-          datosRecepcion: datosRecepcion
+          datosRecepcion: { casillero: casillero, archivoBase64: base64Final, archivoNombre: nombreFinal, archivoMime: mimeFinal }
         });
-
-        alert(res.mensaje || "✅ Paquete recibido en caseta y notificado al inquilino.");
+        alert(res.mensaje || "✅ Paquete recibido en caseta.");
         cerrarModalRecepcionPaquete();
         recargarDatosForzados();
       } catch (err) {
@@ -4811,19 +4972,22 @@
       }
     }
 
-    // FLUJO BIOMÉTRICO (RESIDENTE) Y VALIDACIÓN (GUARDIA)
     async function solicitarEntregaBiometricaResidente(item) {
       try {
         const credId = localStorage.getItem("seg_bio_cred");
+        let res = null;
         if (window.PublicKeyCredential && credId) {
           try {
             await ejecutarDesafioBiometricoLocal();
+            res = await llamarAPI("generarPinEntregaPaquete", { folio: item.folio });
           } catch(e) {
-            if (!confirm("⚠️ " + traducirErrorBiometrico(e) + "\n\n¿Deseas generar el PIN de entrega de todos modos?")) return;
+            if (!confirm("⚠️ " + traducirErrorBiometrico(e) + "\n\n¿Generar PIN de entrega con respaldo de sesión?")) return;
+            res = await llamarAPI("generarPinEntregaPaqueteConOtp", { folio: item.folio, otpCode: "" });
           }
+        } else {
+          // Respaldo automático para equipos sin sensor biométrico (PC / navegadores sin huella vinculada)
+          res = await llamarAPI("generarPinEntregaPaqueteConOtp", { folio: item.folio, otpCode: "" });
         }
-
-        const res = await llamarAPI("generarPinEntregaPaquete", { folio: item.folio });
         
         document.getElementById("lbl-pin-paq-info").innerText = `${item.folio} • ${item.titulo}`;
         document.getElementById("lbl-pin-digitos").innerText = res.pin;
@@ -4842,7 +5006,6 @@
         iniciarTemporizadorPin(res.expiraEn || 300);
         document.getElementById("modal-pin-qr-entrega").classList.remove("hidden");
         feather.replace();
-
       } catch (err) {
         alert("Aviso: " + err.message);
       }
@@ -4921,11 +5084,7 @@
       btn.innerText = "Validando PIN...";
 
       try {
-        const res = await llamarAPI("validarPinEntregaPaquete", {
-          folio: paqueteEntregaGuardia.folio,
-          pin: pin
-        });
-
+        const res = await llamarAPI("validarPinEntregaPaquete", { folio: paqueteEntregaGuardia.folio, pin: pin });
         alert(res.mensaje || "✅ Paquete entregado exitosamente.");
         cerrarModalValidarEntregaGuardia();
         recargarDatosForzados();
@@ -4937,7 +5096,7 @@
       }
     }
 
-    // CONCILIACIÓN DE PAGOS CONDOMINALES
+    // PAGOS
     function abrirModalConciliarPago(item) {
       pagoSeleccionadoConciliar = item;
       document.getElementById("pago-val-folio").innerText = item.folio;
@@ -4963,11 +5122,7 @@
 
       btnA.disabled = true; btnR.disabled = true;
       try {
-        const res = await llamarAPI("validarComprobantePago", {
-          folio: pagoSeleccionadoConciliar.folio,
-          decision: decision,
-          notas: notas
-        });
+        const res = await llamarAPI("validarComprobantePago", { folio: pagoSeleccionadoConciliar.folio, decision: decision, notas: notas });
         alert("✅ " + (res.mensaje || "Dictamen registrado."));
         cerrarModalConciliarPago();
         recargarDatosForzados();
@@ -4978,9 +5133,7 @@
       }
     }
 
-    // =======================================================
-    // FORMULARIOS DE CAPTURA + SELECTOR OBLIGATORIO CON AUTOCOMPLETADO
-    // =======================================================
+    // FORMULARIOS DE CAPTURA
     function generarSelectTurnoHTML(idSelect = 'inp-turno') {
       const tActual = obtenerTurnoActualLocal();
       return `<select id="${idSelect}" class="w-full border border-slate-300 dark:border-slate-700 rounded-lg p-2 bg-slate-50 dark:bg-slate-800 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500 font-bold">
@@ -4998,7 +5151,7 @@
 
       const sitiosPermitidos = obtenerSitiosAutorizadosUsuario();
       const match = resolverSitioDesdeTexto(inp.value, sitiosPermitidos);
-      if (match && match.id !== "TODOS") {
+      if (match) {
         hid.value = match.id;
         if (badge) {
           badge.className = "text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400";
@@ -5021,27 +5174,11 @@
       const inpFormSitio = document.getElementById("form-sitio-input");
       if (!cajaSitio || !hidFormSitio || !inpFormSitio) return;
 
-      const sitiosPermitidos = obtenerSitiosAutorizadosUsuario();
-      const esAdminMayor = usuarioActivo && usuarioActivo.esAdminMayor === true && !usuarioActivo.esSimulacion;
-
-      // Regla: Solo se pide elegir sitio si NO tiene sitio previo (0) o si tiene MÁS de uno (>1)
-      if (sitiosPermitidos.length === 1 && !esAdminMayor) {
-        hidFormSitio.value = sitiosPermitidos[0].id;
-        inpFormSitio.value = `${sitiosPermitidos[0].nombre} (${sitiosPermitidos[0].id})`;
-        cajaSitio.classList.add("hidden");
-      } else {
-        cajaSitio.classList.remove("hidden");
-        const valOp = document.getElementById("selector-sitio-operativo")?.value;
-        const pre = sitiosPermitidos.find(s => s.id === valOp);
-        if (pre) {
-          inpFormSitio.value = `${pre.nombre} (${pre.id})`;
-          hidFormSitio.value = pre.id;
-        } else {
-          inpFormSitio.value = "";
-          hidFormSitio.value = "";
-        }
-        validarSitioInputCaptura();
-      }
+      const idActivo = sitioDashboardActual || document.getElementById("select-rapido-inmueble-header")?.value || "SIT-MASTER";
+      const sObj = (sitiosGlobales || []).find(s => s.id === idActivo);
+      hidFormSitio.value = idActivo;
+      inpFormSitio.value = sObj ? `${sObj.nombre} (${sObj.id})` : idActivo;
+      cajaSitio.classList.add("hidden"); // Usa directamente el inmueble activo seleccionado arriba
     }
 
     function abrirModalFormularioCaptura(moduloPreseleccionado = null) {
@@ -5162,8 +5299,8 @@
       else if (moduloClave === 'REG_Reloj_Checador') { 
         c.innerHTML = `
           <div class="bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-800 p-3 rounded-xl mb-3">
-            <p class="text-[11px] text-indigo-800 dark:text-indigo-300 font-bold mb-0.5"><i data-feather="map-pin" class="inline w-3 h-3"></i> Geocerca Estricta y Video Sellado</p>
-            <p class="text-[10px] text-indigo-600 dark:text-indigo-400 leading-tight">Turno detectado automáticamente por horario actual. Graba tu video selfie con marca de agua en vivo.</p>
+            <p class="text-[11px] text-indigo-800 dark:text-indigo-300 font-bold mb-0.5"><i data-feather="map-pin" class="inline w-3 h-3"></i> Jornada Consolidada y Video Máx 1 Minuto</p>
+            <p class="text-[10px] text-indigo-600 dark:text-indigo-400 leading-tight">Las 4 marcas del día se agrupan en una misma fila. Duración máxima de grabación: 60 segundos.</p>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -5180,7 +5317,7 @@
               </select>
             </div>
           </div>
-          ${generarBloqueCamaraVideoWatermarkHTML('chk', 'Video Selfie con Marca de Agua en Vivo', 'user', 'user')}`; 
+          ${generarBloqueCamaraVideoWatermarkHTML('chk', 'Video Selfie con Marca de Agua (Máx 1 Min)', 'user', 'user')}`; 
       }
       else if (moduloClave === 'REG_Rondines') { 
         c.innerHTML = `
@@ -5194,7 +5331,7 @@
             <div><label class="${baseLbl}">Tipo Hallazgo:</label><input type="text" id="inp-tipo-hallazgo" class="${baseInput}" placeholder="Opcional"></div>
           </div>
           <div class="mt-3"><label class="${baseLbl}">Descripción:</label><textarea id="inp-desc-hallazgo" rows="2" class="${baseInput}"></textarea></div>
-          ${generarBloqueCamaraVideoWatermarkHTML('ron', 'Evidencia con Marca de Agua en Vivo', 'environment', 'environment')}`; 
+          ${generarBloqueCamaraVideoWatermarkHTML('ron', 'Evidencia con Marca de Agua (Hasta 3 Min)', 'environment', 'environment')}`; 
       }
       else if (moduloClave === 'REG_Cierre_Seguro') { 
         c.innerHTML = `
@@ -5334,17 +5471,6 @@
       const btnVerificar = document.getElementById("btn-pasar-confirmacion");
       const turnoSeleccionado = document.getElementById("inp-turno") ? document.getElementById("inp-turno").value : obtenerTurnoActualLocal();
 
-      // Validar que si el selector de inmueble está visible (0 o >1 sitios asignados), haya elegido un sitio registrado
-      const cajaSitio = document.getElementById("caja-form-sitio-captura");
-      if (cajaSitio && !cajaSitio.classList.contains("hidden")) {
-        const sitioMatch = validarSitioInputCaptura();
-        if (!sitioMatch) {
-          errEl.innerText = "⚠️ Debes seleccionar un inmueble válido de la lista desplegable antes de continuar.";
-          document.getElementById("form-sitio-input")?.focus();
-          return;
-        }
-      }
-
       if (MODULOS_GPS_OBLIGATORIO.includes(mod)) {
         const geo = await verificarGPSObligatorio(false, () => pasarAConfirmacion());
         if (!geo.valido) {
@@ -5423,7 +5549,7 @@
           payload.archivoNombre = wmEstado.nombre;
         } else if (fileInput && fileInput.files.length > 0) {
            const file = fileInput.files[0];
-           if (file.size > 25 * 1024 * 1024) { errEl.innerText = "⚠️ El video es muy pesado (Max 25MB)."; return; }
+           if (file.size > 35 * 1024 * 1024) { errEl.innerText = "⚠️ El video es muy pesado (Max 35MB)."; return; }
            btnVerificar.innerText = "Procesando video..."; btnVerificar.disabled = true;
            payload.archivoNombre = "Rondin_" + Date.now() + "_" + file.name; payload.archivoMime = file.type;
            try { payload.archivoBase64 = await convertirABase64(file); } catch(e) { errEl.innerText = "Error leyendo video."; btnVerificar.disabled = false; return; }
@@ -5540,23 +5666,36 @@
       if (!datosFormularioPendiente || !moduloFormularioPendiente) return;
       const modGuardado = moduloFormularioPendiente;
       const btn = document.getElementById("btn-guardar-definitivo"); btn.disabled = true; btn.innerText = "Guardando...";
-      try { 
-        const hidFormSitio = document.getElementById("form-sitio-selector");
-        let sitioActual = (hidFormSitio && hidFormSitio.value) ? hidFormSitio.value : "";
+      const sitioActual = sitioDashboardActual || document.getElementById("select-rapido-inmueble-header")?.value || "SIT-MASTER";
+      const reqPayload = { modulo: modGuardado, datos: datosFormularioPendiente, meta: { sitio_id: sitioActual } };
 
-        const res = await llamarAPI("guardarRegistroFormulario", { modulo: modGuardado, datos: datosFormularioPendiente, meta: { sitio_id: sitioActual } }); 
+      try { 
+        if (!navigator.onLine) throw new Error("OFFLINE_MODE");
+        const res = await llamarAPI("guardarRegistroFormulario", reqPayload); 
         Object.keys(cacheModulos).forEach(k => { if (k.startsWith(modGuardado) || k.startsWith('Dashboard') || esModuloPaqueteria(k)) delete cacheModulos[k]; });
         alert("✅ " + res.mensaje); 
         cerrarModalCaptura(); 
         if (!['MenuRegistro', 'Dashboard', 'Auditoria', 'Perfiles', 'Geocerca', 'Soporte', 'Usuarios'].includes(moduloActual) && subTabModuloActual === 'historial') {
           cargarDatosGlobal(true, true);
         }
-      } catch (err) { alert("Error: " + err.message); } finally { btn.disabled = false; btn.innerText = "✓ Confirmar y Guardar"; }
+      } catch (err) {
+        if (!navigator.onLine || err.message === "OFFLINE_MODE" || err.message.includes("Failed to fetch")) {
+          try {
+            await encolarRegistroOffline("guardarRegistroFormulario", reqPayload);
+            alert("📡 Sin conexión a internet.\n\nTu registro y evidencia sellada se guardaron en la cola local y se enviarán automáticamente al recuperar señal.");
+            cerrarModalCaptura();
+          } catch (eDb) {
+            alert("Error guardando en modo offline: " + eDb.message);
+          }
+        } else {
+          alert("Error: " + err.message);
+        }
+      } finally { btn.disabled = false; btn.innerText = "✓ Confirmar y Guardar"; }
     }
-    
-    // =======================================================
-    // MÓDULO USUARIOS
-    // =======================================================
+    // === [FIN BLOQUE JS-04] ===
+
+
+    // === [INICIO BLOQUE JS-05: ADMINISTRACIÓN (USUARIOS, PERFILES RBAC, SITIOS), AUDITORÍA, SIMULADOR Y VISOR] ===
     let paginaActualUsuarios = 1, registrosPorPaginaUsuarios = 10;
 
     async function abrirAdminUsuarios(elem) {
@@ -5871,9 +6010,7 @@
       }
     }
 
-    // =======================================================
-    // MÓDULO PERFILES RBAC
-    // =======================================================
+    // PERFILES RBAC
     let paginaActualPerfiles = 1, registrosPorPaginaPerfiles = 10;
     
     async function abrirModuloPerfiles(elem) {
@@ -6087,9 +6224,7 @@
       } catch (e) { alert("Error: " + e.message); }
     }
     
-    // =======================================================
-    // MÓDULO GEOCERCAS + INDICADORES POR EDIFICIO
-    // =======================================================
+    // SITIOS / GEOCERCAS
     let paginaActualSitios = 1, registrosPorPaginaSitios = 10;
 
     async function abrirModuloGeocerca(elem) {
@@ -6261,9 +6396,7 @@
       }
     }
     
-    // =======================================================
-    // MÓDULO AUDITORÍA (SITIO ASIGNADO + EVIDENCIAS EN LÍNEA + PDF)
-    // =======================================================
+    // AUDITORÍA
     let paginaActualAudit = 1, registrosPorPaginaAudit = 10;
     
     function toggleGraficaAuditoria() {
@@ -6638,9 +6771,7 @@
       enviarLogAsincrono("EXPORTAR_PDF", `Generó informe PDF de Auditoría (${registrosLogsFiltrados.length} eventos)`);
     }
     
-    // =======================================================
-    // MÓDULO SIMULADOR DE PERFILES (100% FIEL)
-    // =======================================================
+    // SIMULADOR
     async function abrirModuloSoporte(elem) {
       moduloActual = "Soporte"; 
       document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active-nav")); 
@@ -6666,7 +6797,8 @@
         sincronizarSelectoresPerfiles();
 
         const inpSitioSim = document.getElementById("input-sitio-simulacion");
-        if (inpSitioSim) inpSitioSim.value = "";
+        const sObjAct = sitiosGlobales.find(s => s.id === sitioDashboardActual);
+        if (inpSitioSim && sObjAct) inpSitioSim.value = `${sObjAct.nombre} (${sObjAct.id})`;
 
         if (esAdminReal) {
           const usrs = await llamarAPI("obtenerListaUsuarios");
@@ -6687,7 +6819,7 @@
       const deptoSim = document.getElementById("input-depto-simulacion")?.value.trim() || "";
       if (!perfil) return alert("Selecciona un perfil de la lista.");
 
-      let sitioId = "TODOS";
+      let sitioId = sitioDashboardActual || "SIT-MASTER";
       if (sitioTxt) {
         const sMatch = resolverSitioDesdeTexto(sitioTxt, sitiosGlobales);
         if (!sMatch) return alert("El inmueble escrito no coincide con ningún sitio registrado.");
@@ -6696,7 +6828,7 @@
       ejecutarSimulacion('rol', perfil, sitioId, deptoSim, false);
     }
     
-    async function ejecutarSimulacion(tipo, valor, sitioId = "TODOS", departamentoSim = "", sinConfirmacion = false) {
+    async function ejecutarSimulacion(tipo, valor, sitioId = "SIT-MASTER", departamentoSim = "", sinConfirmacion = false) {
       if (!sinConfirmacion && !confirm(`¿Iniciar modo simulación como: ${valor}?`)) return;
       try { 
         if (!sessionStorage.getItem("tok_admin_original")) { 
@@ -6752,9 +6884,7 @@
       }
     }
     
-    // =======================================================
-    // VISOR EMERGENTE EN LÍNEA
-    // =======================================================
+    // VISOR EMERGENTE
     function abrirLightbox(previewUrl, titulo, urlOriginal, directImgUrl = '') { 
       document.getElementById("lb-titulo").innerText = titulo; 
       document.getElementById("lb-link").href = urlOriginal; 
@@ -6840,7 +6970,9 @@
     iniciarObservadorPermisoGPS();
     revisarSoporteBiometrico();
     cargarSitiosEnRegistro();
+    actualizarBannerColaOffline();
     if (sessionStorage.getItem("tok")) iniciarApp();
   </script>
+  <!-- === [FIN BLOQUE JS-05] === -->
 </body>
 </html>
